@@ -1,0 +1,9 @@
+@ApiModel
+@Optional
+data InvoiceFilterRequest {
+    Long studentId;
+    Long classroomId;
+    InvoiceStatus status;
+    Date dueFrom;
+    Date dueTo;
+}

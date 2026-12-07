@@ -1,0 +1,17 @@
+import core.Money;
+
+@ApiModel
+data CreateInvoiceRequest {
+    Long studentId;
+
+    @Trim @Length(min = 2, max = 120)
+    String title;
+
+    @Money
+    Decimal amount;
+
+    @Future
+    Date dueOn;
+
+    rule positiveAmount: amount > 0;
+}

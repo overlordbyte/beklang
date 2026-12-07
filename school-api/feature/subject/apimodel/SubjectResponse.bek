@@ -1,0 +1,2 @@
+@ApiModel
+data SubjectResponse from Subject { }

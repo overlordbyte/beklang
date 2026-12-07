@@ -1,0 +1,18 @@
+# bek.lock — avtomatik yoziladi, qo'lda tahrirlanmaydi
+
+[database.main]
+"public.academic_years"    = "sha256:185494285c4fb6bac9a50f0ec318d33354e12b0e6bfa149e71654cc54c8a4264"
+"public.announcements"     = "sha256:f7d68a51198df4aae1c1e2e48495f040f0bb44f7d5794686661aeac54da78fdb"
+"public.attendance"        = "sha256:087961834828553ad870d61849918661e66d0a0edb423b61a3b9cf0410a45ec8"
+"public.classrooms"        = "sha256:1e0e70879d9b933958d7e7ff64aaf78c2b11cbf9569101dd1386776fdb53e0ae"
+"public.grades"            = "sha256:45b022b4fcedd9702fe7db4f118588b74f0309397ca37c76030fbbdd402e7145"
+"public.guardians"         = "sha256:27f863ba5aded41887888b4c2cbda955868ed2fffb385ae0105babcc2a5c5e82"
+"public.invoices"          = "sha256:340b9862dc942f3a52ad051ad62ed43221de41325916e8895276d9b142355796"
+"public.lessons"           = "sha256:df1d9d4a37fe399d743a7040c7c9b910172980bfd86904ef5a518b83dbf94859"
+"public.payments"          = "sha256:82b70285927fb38b8cd2237d070ec10ad1d0a46fb2577bd53f627387ceba166c"
+"public.student_guardians" = "sha256:d6cdadb024e4ada0e144b650e4e142f4bfa039bcebd8cae93aab5418f78ddfd2"
+"public.students"          = "sha256:cf794152223253131900072da5dd87ad25bfe70dbcca2bbbf798895b9abe95a9"
+"public.subjects"          = "sha256:7ec378a8c49c4494250f85714c376b6b8aa58b203ef1cb440e81f6b444c290fd"
+"public.teachers"          = "sha256:674290bfcdd4fbbfbaa749b6a7a2e1a2083c0360b229c2882c031e64fd17abd6"
+"public.terms"             = "sha256:71dfedf5dbb18d796a71d714de3c43995f8f59824b7dab5bfb94afcf8982fb68"
+"public.users"             = "sha256:da8dcc1fcbf683111d9f351849cda4565d42980769ae8602e2385858cd6fa99f"

@@ -1,0 +1,23 @@
+import core.AccessService;
+import core.AuthUser;
+import guardian.GuardianLinkResponse;
+import guardian.GuardianRepository;
+import guardian.GuardianRow;
+
+@UseCase
+unit GetStudent {
+    @Inject StudentRepository students;
+    @Inject GuardianRepository guardians;
+    @Inject AccessService access;
+
+    StudentDetailResponse run(Long id, AuthUser me) {
+        access.requireStudentAccess(me, id);
+
+        StudentRow student = students.row(id);
+        List<GuardianRow> links = guardians.ofStudent(id);
+
+        return student as StudentDetailResponse {
+            guardians = links as List<GuardianLinkResponse>,
+        };
+    }
+}

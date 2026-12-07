@@ -1,0 +1,18 @@
+@DbModel(notFound = AnnouncementNotFound)
+data Announcement {
+    Long id;
+
+    String title;
+    String body;
+    Audience audience;
+
+    @Optional
+    Long classroomId;     // faqat audience = CLASSROOM bo'lganda
+
+    Long authorId;        // users.id
+
+    @Optional
+    DateTime expiresAt;
+
+    DateTime createdAt;
+}

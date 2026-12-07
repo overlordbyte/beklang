@@ -1,0 +1,16 @@
+import student.StudentRepository;
+
+@UseCase
+unit LinkGuardian {
+    @Inject GuardianRepository guardians;
+    @Inject StudentRepository students;
+
+    @Transactional
+    List<GuardianLinkResponse> run(Long studentId, LinkGuardianRequest request) {
+        students.require(studentId);
+        guardians.require(request.guardianId);
+
+        guardians.link(request as new StudentGuardian { studentId });
+        return guardians.ofStudent(studentId) as List<GuardianLinkResponse>;
+    }
+}

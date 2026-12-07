@@ -1,0 +1,4 @@
+// Umumiy error'lar
+
+// Bog'lanayotgan foydalanuvchining roli kutilganidek emas
+error UserRoleMismatch(Long userId, UserRole expected) = 422 "Foydalanuvchi {userId} roli {expected} bo'lishi kerak";

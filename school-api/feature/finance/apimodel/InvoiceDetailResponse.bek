@@ -1,0 +1,6 @@
+@ApiModel
+data InvoiceDetailResponse from Invoice {
+    omit version, updatedAt;
+
+    List<PaymentResponse> payments;
+}

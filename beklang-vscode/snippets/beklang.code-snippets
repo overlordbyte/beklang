@@ -1,0 +1,339 @@
+{
+  "UseCase": {
+    "prefix": ["usecase", "uc"],
+    "description": "@UseCase: bitta amal, bitta run",
+    "body": [
+      "@UseCase",
+      "unit ${1:${TM_FILENAME_BASE}} {",
+      "    @Inject ${2:UserRepository} ${3:users};",
+      "",
+      "    @Transactional",
+      "    ${4:UserResponse} run(${5:Long id}) {",
+      "        $0",
+      "    }",
+      "}"
+    ]
+  },
+  "Controller": {
+    "prefix": ["controller", "ctl"],
+    "description": "@Controller: yo'llar jadvali, har qator bitta usecase'ga bog'lanadi",
+    "body": [
+      "@Controller(\"/${1:users}\")",
+      "unit ${2:${TM_FILENAME_BASE}} {",
+      "",
+      "    /// ${3:Ro'yxat}",
+      "    @Get",
+      "    ${4:list} -> ${5:ListUsers};",
+      "    $0",
+      "}"
+    ]
+  },
+  "Endpoint GET": {
+    "prefix": ["get", "@get"],
+    "description": "GET yo'li: parametrlar usecase'ning run amalidan olinadi",
+    "body": [
+      "/// ${1:Tavsif}",
+      "@Get(\"/{${2:id}}\")",
+      "${3:get} -> ${4:GetUser};"
+    ]
+  },
+  "Endpoint POST": {
+    "prefix": ["post", "@post"],
+    "description": "POST yo'li: Request modeli tanadan olinadi",
+    "body": [
+      "/// ${1:Tavsif}",
+      "@Post @Status(201)",
+      "${2:create} -> ${3:CreateUser};"
+    ]
+  },
+  "Endpoint PATCH": {
+    "prefix": ["patch", "@patch"],
+    "description": "PATCH yo'li",
+    "body": [
+      "/// ${1:Tavsif}",
+      "@Patch(\"/{${2:id}}\")",
+      "${3:update} -> ${4:UpdateUser};"
+    ]
+  },
+  "Endpoint DELETE": {
+    "prefix": ["delete", "@delete"],
+    "description": "DELETE yo'li",
+    "body": [
+      "/// ${1:Tavsif}",
+      "@Delete(\"/{${2:id}}\")",
+      "${3:delete} -> ${4:DeleteUser};"
+    ]
+  },
+  "Endpoint with explicit params": {
+    "prefix": ["route", "query"],
+    "description": "Manbasi qo'lda aytilgan parametr: nom farq qilsa yoki standart qiymat kerak bo'lsa",
+    "body": [
+      "/// ${1:Tavsif}",
+      "@Get(\"/${2:search}\")",
+      "${3:search}(@Query(\"${4:q}\") ${5:String} ${6:text}, @Query Integer ${7:limit} = ${8:10}) -> ${9:SearchUsers};"
+    ]
+  },
+  "Job": {
+    "prefix": ["job", "jobs", "cron"],
+    "description": "@Job: rejali ishlar, har biri usecase'ga bog'lanadi",
+    "body": [
+      "@Job",
+      "unit ${1:${TM_FILENAME_BASE}} {",
+      "",
+      "    /// ${2:Har kuni 02:00 da}",
+      "    @Cron(\"${3:0 2 * * *}\")",
+      "    ${4:nightly} -> ${5:MarkOverdueInvoices};",
+      "}"
+    ]
+  },
+  "Listener": {
+    "prefix": ["listener", "on"],
+    "description": "@Listener: hodisaga javob, usecase run(Event event) oladi",
+    "body": [
+      "@Listener",
+      "unit ${1:${TM_FILENAME_BASE}} {",
+      "",
+      "    /// ${2:Tavsif}",
+      "    @On(${3:InvoicePaid}) @Retry(${4:5}, backoff = ${5:1m})",
+      "    ${6:notify} -> ${7:NotifyGuardians};",
+      "}"
+    ]
+  },
+  "Event": {
+    "prefix": ["event"],
+    "description": "Hodisa e'loni (Events.bek): kalitlar va oddiy tiplar",
+    "body": ["event ${1:InvoicePaid}(${2:Long} ${3:invoiceId});"]
+  },
+  "emit": {
+    "prefix": ["emit"],
+    "description": "Hodisani chiqarish (tranzaksiya tasdiqlangach yetkaziladi)",
+    "body": ["emit ${1:InvoicePaid}(${2:invoice.id});"]
+  },
+  "Repository": {
+    "prefix": ["repository", "repo"],
+    "description": "@Repository: mapper va client amallarini @Expose bilan ochadi",
+    "body": [
+      "@Repository",
+      "unit ${1:${TM_FILENAME_BASE}} {",
+      "    @Inject",
+      "    @Expose(${2:insert, update, get, require, deleteById})",
+      "    ${3:UserMapper} mapper;",
+      "}"
+    ]
+  },
+  "Mapper": {
+    "prefix": ["mapper"],
+    "description": "@Mapper: jadval map'i (qo'lda) va SQL amallari",
+    "body": [
+      "@Mapper(${1:User})",
+      "@Crud",
+      "unit ${2:${TM_FILENAME_BASE}} {",
+      "",
+      "    map public.${3:users} {",
+      "        id        = id;",
+      "        ${4:name}      = ${5:name};",
+      "        createdAt = created_at;",
+      "    }",
+      "    $0",
+      "}"
+    ]
+  },
+  "Table map": {
+    "prefix": ["map"],
+    "description": "Jadval map'i: har field — bitta qator, nom bo'yicha avtomatik moslash yo'q",
+    "body": [
+      "map public.${1:users} {",
+      "    ${2:id} = ${3:id};",
+      "    $0",
+      "}"
+    ]
+  },
+  "Select": {
+    "prefix": ["select"],
+    "description": "Bitta qator yoki bo'sh",
+    "body": [
+      "@Optional",
+      "${1:User} ${2:findByEmail}(${3:String email}) sql {",
+      "    SELECT * FROM ${4:users} WHERE ${5:email = :email}",
+      "}"
+    ]
+  },
+  "Select with map": {
+    "prefix": ["selectmap", "join"],
+    "description": "JOIN natijasi: jadval map'ida yo'q ustunlar map blokida bog'lanadi",
+    "body": [
+      "List<${1:UserWithRole}> ${2:withRoles}() sql {",
+      "    SELECT u.*, r.name AS ${3:role_name}",
+      "    FROM users u",
+      "    JOIN roles r ON r.id = u.role_id",
+      "} map {",
+      "    ${4:roleName} = ${3};",
+      "}"
+    ]
+  },
+  "Derived query": {
+    "prefix": ["findAllBy", "findBy", "existsBy", "countBy"],
+    "description": "Nomdan yasaladigan so'rov",
+    "body": ["${1:List<User>} ${2:findAllByStatus}(${3:UserStatus status});"]
+  },
+  "Select page": {
+    "prefix": ["search", "page"],
+    "description": "Pagination, saralash va ixtiyoriy filterlar",
+    "body": [
+      "@Sort(allow = [${1:createdAt}], default = \"-${1}\")",
+      "Page<${2:User}> search(${3:UserFilterRequest} f, PageRequest page) sql {",
+      "    SELECT * FROM ${4:users}",
+      "    WHERE ${5:status} = :f.${6:status}?",
+      "}"
+    ]
+  },
+  "Update": {
+    "prefix": ["update"],
+    "description": "UPDATE: @UpdatedAt ustuni ham yoziladi (E0524)",
+    "body": [
+      "Integer ${1:setStatus}(Long id, ${2:UserStatus status}) sql {",
+      "    UPDATE ${3:users} SET ${4:status = :status}, updated_at = now() WHERE id = :id",
+      "}"
+    ]
+  },
+  "Service": {
+    "prefix": ["service"],
+    "description": "@Service: bir nechta usecase'ga kerak bo'lgan qoida",
+    "body": [
+      "@Service",
+      "unit ${1:${TM_FILENAME_BASE}} {",
+      "    @Inject ${2:UserRepository} ${3:users};",
+      "",
+      "    $0",
+      "}"
+    ]
+  },
+  "Client": {
+    "prefix": ["client"],
+    "description": "@Client: tashqi API, faqat Repository ichidan",
+    "body": [
+      "@Client(\"\\${${1:payme}.url}\")",
+      "@Timeout(${2:5s})",
+      "unit ${3:${TM_FILENAME_BASE}} {",
+      "",
+      "    @Post(\"/${4:charges}\")",
+      "    @OnStatus(${5:402}, ${6:PaymentDeclined})",
+      "    ${7:ChargeResult} ${8:charge}(@Body ${9:ChargeCommand} command);",
+      "}"
+    ]
+  },
+  "DbModel": {
+    "prefix": ["dbmodel"],
+    "description": "@DbModel: bazani bilmaydi — ustunlar mapper'dagi map blokida",
+    "body": [
+      "@DbModel(notFound = ${1:${TM_FILENAME_BASE}}NotFound)",
+      "data ${1} {",
+      "    Long id;",
+      "    $0",
+      "    DateTime createdAt;",
+      "",
+      "    @UpdatedAt",
+      "    DateTime updatedAt;",
+      "}"
+    ]
+  },
+  "Model": {
+    "prefix": ["model"],
+    "description": "@Model: ilova ichidagi qiymat",
+    "body": [
+      "@Model",
+      "data ${1:${TM_FILENAME_BASE}} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Request": {
+    "prefix": ["request", "apimodel"],
+    "description": "@ApiModel so'rov",
+    "body": [
+      "@ApiModel",
+      "data ${1:${TM_FILENAME_BASE}} {",
+      "    @Trim @Length(min = ${2:2}, max = ${3:60})",
+      "    String ${4:name};",
+      "    $0",
+      "}"
+    ]
+  },
+  "Patch request": {
+    "prefix": ["partial", "patchrequest"],
+    "description": "@Partial: berilmagan / qiymat / null",
+    "body": [
+      "@ApiModel",
+      "@Partial",
+      "data ${1:${TM_FILENAME_BASE}} from ${2:CreateUserRequest} {",
+      "    omit ${3:password};",
+      "}"
+    ]
+  },
+  "Response": {
+    "prefix": ["response"],
+    "description": "@ApiModel javob",
+    "body": [
+      "@ApiModel",
+      "data ${1:${TM_FILENAME_BASE}} from ${2:User} {",
+      "    omit ${3:updatedAt};",
+      "}"
+    ]
+  },
+  "Error": {
+    "prefix": ["error"],
+    "description": "Error e'loni (Errors.bek)",
+    "body": ["error ${1:UserNotFound}(${2:Long} ${3:id}) = ${4:404} \"${5:Topilmadi}: {${3}}\";"]
+  },
+  "Enum": {
+    "prefix": ["enum"],
+    "description": "Enum (Enums.bek)",
+    "body": ["enum ${1:${TM_FILENAME_BASE}} { ${2:ACTIVE, BLOCKED} }"]
+  },
+  "Filter": {
+    "prefix": ["filter"],
+    "description": "@Filter",
+    "body": [
+      "@Filter",
+      "unit ${1:${TM_FILENAME_BASE}} {",
+      "",
+      "    Response handle(Request req, Next next) {",
+      "        ${0:return next.run(req);}",
+      "    }",
+      "}"
+    ]
+  },
+  "or throw": {
+    "prefix": ["orthrow"],
+    "description": "Bo'sh bo'lsa error",
+    "body": ["${1:User} ${2:user} = ${3:users.findById(id)} or throw ${4:UserNotFound}(${5:id});"]
+  },
+  "match": {
+    "prefix": ["match"],
+    "description": "match: enum'ning barcha qiymati",
+    "body": [
+      "match (${1:value}) {",
+      "    ${2:A} -> ${3:doSomething();}",
+      "    $0",
+      "}"
+    ]
+  },
+  "Test": {
+    "prefix": ["test"],
+    "description": "UseCase/Service testi: har bog'liqlik @Mock",
+    "body": [
+      "@Test(${1:CreateUser})",
+      "unit ${1}Test {",
+      "    @Mock ${2:UserRepository} ${3:users};",
+      "",
+      "    @Case(\"${4:tavsif}\")",
+      "    void ${5:works}() {",
+      "        given ${3}.${6:get}(1) returns ${7:sample.user};",
+      "",
+      "        expect ${8:run(1)} throws ${9:UserNotFound};",
+      "        verify ${3}.${10:update} never;",
+      "    }",
+      "}"
+    ]
+  }
+}

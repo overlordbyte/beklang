@@ -1,0 +1,6 @@
+@ApiModel
+@Optional
+data TeacherFilterRequest {
+    @Trim @Length(min = 2)
+    String search;
+}

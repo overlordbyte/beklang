@@ -1,0 +1,24 @@
+import core.AccessService;
+import core.AuthUser;
+import classroom.ClassroomRepository;
+
+@UseCase
+unit CreateAnnouncement {
+    @Inject AnnouncementRepository announcements;
+    @Inject ClassroomRepository classrooms;
+    @Inject AccessService access;
+
+    @Transactional
+    AnnouncementResponse run(CreateAnnouncementRequest request, AuthUser me) {
+        if (request.classroomId != null) {
+            // O'qituvchi faqat o'zi dars beradigan yoki rahbarlik qiladigan sinfga yozadi
+            classrooms.require(request.classroomId);
+            access.requireClassroomAccess(me, request.classroomId);
+        } else if (me.role != ADMIN) {
+            // Butun maktabga e'lonni faqat administrator beradi
+            throw Forbidden;
+        }
+
+        return announcements.insert(request as new Announcement { authorId = me.id }) as AnnouncementResponse;
+    }
+}

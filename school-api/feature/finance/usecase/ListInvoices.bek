@@ -1,0 +1,8 @@
+@UseCase
+unit ListInvoices {
+    @Inject InvoiceRepository invoices;
+
+    Page<InvoiceResponse> run(InvoiceFilterRequest filter, PageRequest page) {
+        return invoices.search(filter, page) as Page<InvoiceResponse>;
+    }
+}

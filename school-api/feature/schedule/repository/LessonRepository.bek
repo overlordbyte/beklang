@@ -1,0 +1,9 @@
+@Repository
+unit LessonRepository {
+    @Inject
+    @Expose(insert, update, deleteById, get, row, list, findConflict, classroomIdsOfTeacher,
+            existsBySubjectId, existsByClassroomId,
+            existsByTeacherIdAndClassroomId as teachesClassroom,
+            existsByTeacherIdAndSubjectIdAndClassroomIdAndTermId as teachesSubjectIn)
+    LessonMapper mapper;
+}

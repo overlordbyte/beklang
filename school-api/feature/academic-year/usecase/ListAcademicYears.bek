@@ -1,0 +1,8 @@
+@UseCase
+unit ListAcademicYears {
+    @Inject AcademicYearRepository years;
+
+    List<AcademicYearResponse> run() {
+        return years.listAll() as List<AcademicYearResponse>;
+    }
+}

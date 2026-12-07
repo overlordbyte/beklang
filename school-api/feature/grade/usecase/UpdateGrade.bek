@@ -1,0 +1,19 @@
+import core.AuthUser;
+import core.UserRole;
+
+@UseCase
+unit UpdateGrade {
+    @Inject GradeRepository grades;
+
+    @Transactional
+    GradeResponse run(Long id, UpdateGradeRequest request, AuthUser me) {
+        Grade grade = grades.get(id);
+
+        // Bahoni qo'ygan o'qituvchining o'zi yoki administrator o'zgartiradi
+        if (me.role != UserRole.ADMIN && me.teacherId != grade.teacherId) {
+            throw Forbidden;
+        }
+
+        return grades.update(grade with request) as GradeResponse;
+    }
+}

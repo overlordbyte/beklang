@@ -1,0 +1,23 @@
+import user.UserRepository;
+
+@UseCase
+unit CreateStudent {
+    @Inject StudentRepository students;
+    @Inject UserRepository users;
+    @Inject EnrollmentService enrollment;
+
+    @Transactional
+    StudentResponse run(CreateStudentRequest request) {
+        if (request.classroomId != null) {
+            enrollment.requireSeat(request.classroomId);
+        }
+        if (request.userId != null) {
+            users.requireRole(request.userId, STUDENT);
+        }
+
+        Student saved = students.insert(request as new Student { });
+
+        log.info("yangi o'quvchi: {saved.id} {saved.lastName} {saved.firstName}");
+        return students.row(saved.id) as StudentResponse;
+    }
+}

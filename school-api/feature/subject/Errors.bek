@@ -1,0 +1,5 @@
+// `subject` feature'ining error'lari
+
+error SubjectCodeTaken(String code) = 409 "Bu fan kodi band: {code}";
+error SubjectInUse(Long id)         = 409 "Fan dars jadvalida yoki baholarda ishlatilgan, o'chirib bo'lmaydi: {id}";
+error SubjectNotFound(Long id)      = 404 "Fan topilmadi: {id}";

@@ -1,0 +1,2 @@
+@ApiModel
+data AcademicYearResponse from AcademicYear { }

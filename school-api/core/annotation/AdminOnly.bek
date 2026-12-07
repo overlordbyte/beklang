@@ -1,0 +1,2 @@
+// Faqat administrator
+annotation AdminOnly = @Roles(ADMIN);

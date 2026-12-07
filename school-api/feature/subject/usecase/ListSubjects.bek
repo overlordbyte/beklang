@@ -1,0 +1,8 @@
+@UseCase
+unit ListSubjects {
+    @Inject SubjectRepository subjects;
+
+    List<SubjectResponse> run() {
+        return subjects.listAll() as List<SubjectResponse>;
+    }
+}

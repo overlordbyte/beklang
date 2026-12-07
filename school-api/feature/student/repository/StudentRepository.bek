@@ -1,0 +1,17 @@
+@Repository
+unit StudentRepository {
+    @Inject
+    @Expose(insert, update, get, require, row, search, rowsOfGuardian, findByUserId,
+            classroomIdsOf, moveToClassroom, setStatus)
+    StudentMapper mapper;
+
+    /// Sinfdagi faol o'quvchilar soni
+    Long activeCount(Long classroomId) {
+        return mapper.countByClassroomIdAndStatus(classroomId, ACTIVE);
+    }
+
+    /// Sinfdagi faol o'quvchilarning id'lari
+    List<Long> idsInClassroom(Long classroomId) {
+        return mapper.findAllByClassroomIdAndStatus(classroomId, ACTIVE).map(s -> s.id);
+    }
+}

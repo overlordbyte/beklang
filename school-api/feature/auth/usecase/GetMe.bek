@@ -1,0 +1,15 @@
+import core.AuthUser;
+import user.UserRepository;
+
+@UseCase
+unit GetMe {
+    @Inject UserRepository users;
+
+    MeResponse run(AuthUser me) {
+        return users.get(me.id) as MeResponse {
+            teacherId  = me.teacherId,
+            studentId  = me.studentId,
+            guardianId = me.guardianId,
+        };
+    }
+}

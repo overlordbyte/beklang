@@ -1,0 +1,21 @@
+import core.StaffOnly;
+
+@Controller("/announcements")
+unit AnnouncementController {
+
+    /// Menga tegishli e'lonlar
+    @Get
+    @Authenticated
+    feed -> GetAnnouncementFeed;
+
+    /// E'lon berish
+    @Post
+    @Status(201)
+    @StaffOnly
+    create -> CreateAnnouncement;
+
+    /// E'lonni o'chirish (muallif yoki administrator)
+    @Delete("/{id}")
+    @StaffOnly
+    delete -> DeleteAnnouncement;
+}

@@ -1,0 +1,23 @@
+// Ota-ona yoki vasiy. Tizimga kirishi uchun PARENT rolidagi User bilan bog'lanadi.
+@DbModel(notFound = GuardianNotFound)
+data Guardian {
+    Long id;
+
+    @Optional
+    Long userId;
+
+    String fullName;
+
+    String phone;
+
+    @Optional
+    String email;
+
+    @Optional
+    String address;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+}

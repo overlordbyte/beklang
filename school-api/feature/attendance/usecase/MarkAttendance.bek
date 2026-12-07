@@ -1,0 +1,52 @@
+import core.AuthUser;
+import core.UserRole;
+import schedule.LessonRepository;
+import schedule.LessonResponse;
+import schedule.LessonRow;
+import student.StudentNotInClassroom;
+import student.StudentRepository;
+
+@UseCase
+unit MarkAttendance {
+    @Inject AttendanceRepository attendance;
+    @Inject LessonRepository lessons;
+    @Inject StudentRepository students;
+
+    @Transactional
+    AttendanceSheetResponse run(Long lessonId, MarkAttendanceRequest request, AuthUser me) {
+        LessonRow lesson = lessons.row(lessonId);
+
+        // Davomatni darsning o'z o'qituvchisi yoki administrator belgilaydi
+        if (me.role != UserRole.ADMIN && me.teacherId != lesson.teacherId) {
+            throw Forbidden;
+        }
+        if (request.lessonDate > time.today()) {
+            throw AttendanceDateInFuture(request.lessonDate);
+        }
+        if (request.lessonDate.weekday() != lesson.weekday) {
+            throw LessonNotOnDate(lesson.weekday, request.lessonDate);
+        }
+
+        Set<Long> enrolled = students.idsInClassroom(lesson.classroomId).toSet();
+        for (mark in request.marks) {
+            if (!enrolled.contains(mark.studentId)) {
+                throw StudentNotInClassroom(mark.studentId);
+            }
+        }
+
+        for (mark in request.marks) {
+            attendance.upsert(mark as new Attendance {
+                lessonId   = lessonId,
+                lessonDate = request.lessonDate,
+                markedBy   = me.id,
+            });
+        }
+
+        List<AttendanceSheetRow> sheet = attendance.sheet(lessonId, lesson.classroomId, request.lessonDate);
+        return AttendanceSheetResponse {
+            lesson     = lesson as LessonResponse,
+            lessonDate = request.lessonDate,
+            students   = sheet as List<AttendanceSheetItemResponse>,
+        };
+    }
+}

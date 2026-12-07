@@ -1,0 +1,14 @@
+import core.AccessService;
+import core.AuthUser;
+
+@UseCase
+unit GetInvoice {
+    @Inject InvoiceRepository invoices;
+    @Inject AccessService access;
+
+    InvoiceDetailResponse run(Long id, AuthUser me) {
+        Invoice invoice = invoices.get(id);
+        access.requireStudentAccess(me, invoice.studentId);
+        return invoice as InvoiceDetailResponse;
+    }
+}

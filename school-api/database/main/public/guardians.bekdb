@@ -1,0 +1,10 @@
+table guardians {
+    id          bigserial    primary key;
+    user_id     bigint       unique -> UserAlreadyGuardian references public.users (id);
+    full_name   text         not null;
+    phone       text         not null unique -> GuardianPhoneTaken;
+    email       text;
+    address     text;
+    created_at  timestamptz  not null default now();
+    updated_at  timestamptz  not null default now();
+}

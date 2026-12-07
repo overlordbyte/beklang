@@ -1,0 +1,10 @@
+@UseCase
+unit UpdateUser {
+    @Inject UserRepository users;
+
+    @Transactional
+    UserResponse run(Long id, UpdateUserRequest request) {
+        User user = users.get(id);
+        return users.update(user with request) as UserResponse;
+    }
+}

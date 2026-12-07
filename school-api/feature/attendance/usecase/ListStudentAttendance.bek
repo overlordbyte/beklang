@@ -1,0 +1,14 @@
+import core.AccessService;
+import core.AuthUser;
+
+@UseCase
+unit ListStudentAttendance {
+    @Inject AttendanceRepository attendance;
+    @Inject AccessService access;
+
+    Page<AttendanceRecordResponse> run(Long studentId, AttendancePeriodRequest filter,
+                                       PageRequest page, AuthUser me) {
+        access.requireStudentAccess(me, studentId);
+        return attendance.records(studentId, filter, page) as Page<AttendanceRecordResponse>;
+    }
+}

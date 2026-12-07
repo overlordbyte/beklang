@@ -1,0 +1,46 @@
+import core.AccessService;
+import core.AuthUser;
+import academic-year.AcademicYearRepository;
+import academic-year.Term;
+import schedule.LessonRepository;
+import student.Student;
+import student.StudentRepository;
+import student.StudentWithoutClassroom;
+import subject.SubjectRepository;
+
+@UseCase
+unit AddGrade {
+    @Inject GradeRepository grades;
+    @Inject StudentRepository students;
+    @Inject SubjectRepository subjects;
+    @Inject LessonRepository lessons;
+    @Inject AcademicYearRepository years;
+    @Inject AccessService access;
+
+    @Transactional
+    GradeResponse run(CreateGradeRequest request, AuthUser me) {
+        Long teacherId = access.requireTeacher(me);
+
+        Student student = students.get(request.studentId);
+        Long classroomId = student.classroomId or throw StudentWithoutClassroom;
+        subjects.require(request.subjectId);
+
+        Term term = years.resolveTerm(request.termId);
+        Date gradedOn = request.gradedOn or time.today();
+        if (gradedOn < term.startsOn || gradedOn > term.endsOn) {
+            throw GradeDateOutOfTerm(gradedOn, term.startsOn, term.endsOn);
+        }
+
+        // O'qituvchi faqat shu chorakda shu sinfga o'zi o'tadigan fandan baho qo'yadi
+        if (!lessons.teachesSubjectIn(teacherId, request.subjectId, classroomId, term.id)) {
+            throw NotTeachingSubject(request.subjectId, classroomId);
+        }
+
+        Grade saved = grades.insert(request as new Grade {
+            termId    = term.id,
+            teacherId = teacherId,
+            gradedOn  = gradedOn,
+        });
+        return saved as GradeResponse;
+    }
+}

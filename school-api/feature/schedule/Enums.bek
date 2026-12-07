@@ -1,0 +1,1 @@
+enum ConflictKind { TEACHER, CLASSROOM, ROOM }

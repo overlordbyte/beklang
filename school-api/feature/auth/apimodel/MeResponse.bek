@@ -1,0 +1,10 @@
+import user.User;
+
+@ApiModel
+data MeResponse from User {
+    pick id, fullName, email, phone, role;
+
+    @Optional Long teacherId;
+    @Optional Long studentId;
+    @Optional Long guardianId;
+}

@@ -1,0 +1,2 @@
+@ApiModel
+data AttendanceSheetItemResponse from AttendanceSheetRow { }

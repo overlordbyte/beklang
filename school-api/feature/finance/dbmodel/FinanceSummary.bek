@@ -1,0 +1,7 @@
+@DbModel
+data FinanceSummary {
+    Decimal billed;
+    Decimal collected;
+    Decimal outstanding;
+    Integer overdueCount;
+}

@@ -1,0 +1,17 @@
+import schedule.LessonRepository;
+
+@UseCase
+unit DeleteClassroom {
+    @Inject ClassroomRepository classrooms;
+    @Inject LessonRepository lessons;
+
+    @Transactional
+    void run(Long id) {
+        ClassroomSummary classroom = classrooms.summary(id);
+
+        if (classroom.studentCount > 0 || lessons.existsByClassroomId(id)) {
+            throw ClassroomNotEmpty(id);
+        }
+        classrooms.deleteById(id);
+    }
+}

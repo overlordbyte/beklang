@@ -1,0 +1,21 @@
+import academic-year.AcademicYear;
+import academic-year.AcademicYearRepository;
+import teacher.TeacherRepository;
+
+@UseCase
+unit CreateClassroom {
+    @Inject ClassroomRepository classrooms;
+    @Inject AcademicYearRepository years;
+    @Inject TeacherRepository teachers;
+
+    @Transactional
+    ClassroomResponse run(CreateClassroomRequest request) {
+        AcademicYear year = years.resolve(request.academicYearId);
+        if (request.homeroomTeacherId != null) {
+            teachers.require(request.homeroomTeacherId);
+        }
+
+        Classroom saved = classrooms.insert(request as new Classroom { academicYearId = year.id });
+        return classrooms.summary(saved.id) as ClassroomResponse;
+    }
+}

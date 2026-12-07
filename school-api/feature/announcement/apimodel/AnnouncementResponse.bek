@@ -1,0 +1,2 @@
+@ApiModel
+data AnnouncementResponse from Announcement { }

@@ -1,0 +1,10 @@
+@ApiModel
+@Optional
+data ClassroomFilterRequest {
+    Long academicYearId;
+
+    @Min(1) @Max(11)
+    Integer gradeLevel;
+
+    Long homeroomTeacherId;
+}

@@ -1,0 +1,7 @@
+// `classroom` feature'ining error'lari
+
+error CapacityBelowEnrollment(Integer capacity, Integer enrolled) = 409 "Sig'im ({capacity}) hozirgi o'quvchilar sonidan ({enrolled}) kam bo'lishi mumkin emas";
+error ClassroomExists(String name)                                = 409 "Bu o'quv yilida {name} sinfi allaqachon bor";
+error ClassroomFull(Long classroomId, Integer capacity)           = 409 "Sinfda bo'sh o'rin yo'q (sig'imi {capacity})";
+error ClassroomNotEmpty(Long id)                                  = 409 "Sinfda o'quvchilar yoki darslar bor, o'chirib bo'lmaydi: {id}";
+error ClassroomNotFound(Long id)                                  = 404 "Sinf topilmadi: {id}";

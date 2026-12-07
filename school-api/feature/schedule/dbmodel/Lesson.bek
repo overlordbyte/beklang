@@ -1,0 +1,19 @@
+// Haftalik dars jadvalidagi bitta dars: qaysi chorakda, qaysi sinfga, qaysi fan, kim o'tadi, qachon
+@DbModel(notFound = LessonNotFound)
+data Lesson {
+    Long id;
+
+    Long termId;
+    Long classroomId;
+    Long subjectId;
+    Long teacherId;
+
+    Weekday weekday;
+    Time startsAt;
+    Time endsAt;
+
+    @Optional
+    String room;
+
+    DateTime createdAt;
+}

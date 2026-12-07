@@ -1,0 +1,29 @@
+import core.UserRole;
+
+// Tizimga kira oladigan har bir odam: administrator, o'qituvchi, hisobchi, o'quvchi, ota-ona
+@DbModel(notFound = UserNotFound)
+data User {
+    Long id;
+
+    String fullName;
+
+    String email;
+
+    @Secret
+    String password;
+
+    @Optional
+    String phone;
+
+    UserRole role;
+
+    UserStatus status = UserStatus.ACTIVE;
+
+    @Optional
+    DateTime lastLoginAt;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+}

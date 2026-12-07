@@ -1,0 +1,16 @@
+@UseCase
+unit AddTerm {
+    @Inject AcademicYearRepository years;
+
+    @Transactional
+    TermResponse run(Long yearId, CreateTermRequest request) {
+        AcademicYear year = years.get(yearId);
+
+        if (request.startsOn < year.startsOn || request.endsOn > year.endsOn) {
+            throw TermOutsideYear(year.startsOn, year.endsOn);
+        }
+
+        Term term = years.insertTerm(request as new Term { academicYearId = year.id });
+        return term as TermResponse;
+    }
+}

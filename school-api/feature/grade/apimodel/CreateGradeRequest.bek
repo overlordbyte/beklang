@@ -1,0 +1,19 @@
+@ApiModel
+data CreateGradeRequest {
+    Long studentId;
+    Long subjectId;
+
+    @Optional
+    Long termId;          // berilmasa bugungi chorak
+
+    @Min(1) @Max(5)
+    Integer value;
+
+    GradeType type;
+
+    @Optional
+    Date gradedOn;          // berilmasa bugun
+
+    @Optional @Trim @Length(max = 255)
+    String comment;
+}

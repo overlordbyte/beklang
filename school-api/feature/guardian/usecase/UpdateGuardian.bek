@@ -1,0 +1,10 @@
+@UseCase
+unit UpdateGuardian {
+    @Inject GuardianRepository guardians;
+
+    @Transactional
+    GuardianResponse run(Long id, UpdateGuardianRequest request) {
+        Guardian guardian = guardians.get(id);
+        return guardians.update(guardian with request) as GuardianResponse;
+    }
+}

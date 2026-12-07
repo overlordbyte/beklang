@@ -1,0 +1,8 @@
+import guardian.GuardianLinkResponse;
+
+@ApiModel
+data StudentDetailResponse from StudentRow {
+    omit updatedAt;
+
+    List<GuardianLinkResponse> guardians;
+}

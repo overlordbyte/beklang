@@ -1,0 +1,5 @@
+@Config("school")
+data SchoolConfig {
+    String name;
+    String timezone = "Asia/Tashkent";
+}

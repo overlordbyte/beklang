@@ -1,0 +1,4 @@
+@ApiModel
+data AcademicYearDetailResponse from AcademicYear {
+    List<TermResponse> terms;
+}

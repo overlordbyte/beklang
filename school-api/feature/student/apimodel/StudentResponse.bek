@@ -1,0 +1,4 @@
+@ApiModel
+data StudentResponse from StudentRow {
+    omit updatedAt;
+}

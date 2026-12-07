@@ -1,0 +1,12 @@
+// So'rov modeli: sinfdagi har bir o'quvchi va (agar belgilangan bo'lsa) uning davomati
+@DbModel
+data AttendanceSheetRow {
+    Long studentId;
+    String studentName;
+
+    @Optional
+    AttendanceStatus status;    // hali belgilanmagan bo'lsa bo'sh
+
+    @Optional
+    String note;
+}

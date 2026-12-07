@@ -1,0 +1,8 @@
+@ApiModel
+data LoginRequest {
+    @Trim @Lower @Email
+    String email;
+
+    @Secret @Length(min = 1, max = 72)
+    String password;
+}

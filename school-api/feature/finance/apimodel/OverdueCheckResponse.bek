@@ -1,0 +1,4 @@
+@ApiModel
+data OverdueCheckResponse {
+    Integer markedOverdue;
+}

@@ -1,0 +1,10 @@
+@UseCase
+unit UpdateSubject {
+    @Inject SubjectRepository subjects;
+
+    @Transactional
+    SubjectResponse run(Long id, UpdateSubjectRequest request) {
+        Subject subject = subjects.get(id);
+        return subjects.update(subject with request) as SubjectResponse;
+    }
+}

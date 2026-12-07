@@ -1,0 +1,13 @@
+@ApiModel
+data CreateTermRequest {
+    @Min(1) @Max(4)
+    Integer number;
+
+    @Trim @Length(min = 2, max = 40)
+    String name;
+
+    Date startsOn;
+    Date endsOn;
+
+    rule endsAfterStart: endsOn > startsOn;
+}

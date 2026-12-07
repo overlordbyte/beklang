@@ -1,0 +1,12 @@
+import core.Gender;
+
+@ApiModel
+@Optional
+data StudentFilterRequest {
+    @Trim @Length(min = 2)
+    String search;
+
+    Long classroomId;
+    StudentStatus status;
+    Gender gender;
+}

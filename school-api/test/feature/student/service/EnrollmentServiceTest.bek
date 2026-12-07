@@ -1,0 +1,41 @@
+import classroom.Classroom;
+import classroom.ClassroomFull;
+import classroom.ClassroomNotFound;
+import classroom.ClassroomRepository;
+
+@Test(EnrollmentService)
+unit EnrollmentServiceTest {
+    @Mock ClassroomRepository classrooms;
+    @Mock StudentRepository students;
+
+    @Case("bo'sh o'rin bo'lsa sinf qaytadi")
+    void seatAvailable() {
+        given classrooms.lock(7) returns classroom(capacity = 30);
+        given students.activeCount(7) returns 29;
+
+        expect requireSeat(7).id == 7;
+    }
+
+    @Case("sinf to'lgan bo'lsa ClassroomFull chiqadi")
+    void classroomFull() {
+        given classrooms.lock(7) returns classroom(capacity = 30);
+        given students.activeCount(7) returns 30;
+
+        expect requireSeat(7) throws ClassroomFull(7, 30);
+    }
+
+    @Case("sinf topilmasa error yuqoriga o'tadi")
+    void classroomMissing() {
+        given classrooms.lock(99) throws ClassroomNotFound(99);
+
+        expect requireSeat(99) throws ClassroomNotFound;
+        verify students.activeCount never;
+    }
+
+    private Classroom classroom(Integer capacity) {
+        return Classroom {
+            id = 7, academicYearId = 1, name = "7-A", gradeLevel = 7,
+            capacity, createdAt = time.now(), updatedAt = time.now(),
+        };
+    }
+}

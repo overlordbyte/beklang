@@ -1,0 +1,8 @@
+import schedule.LessonResponse;
+
+@ApiModel
+data AttendanceSheetResponse {
+    LessonResponse lesson;
+    Date lessonDate;
+    List<AttendanceSheetItemResponse> students;
+}

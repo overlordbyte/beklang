@@ -1,0 +1,24 @@
+[server]
+port   = 8080
+prefix = "/api/v1"
+
+[database.main]
+url      = "postgres://localhost:5432/school"
+user     = "school"
+password = "${DB_PASSWORD}"
+pool     = 10
+
+[auth]
+secret       = "${JWT_SECRET}"
+tokenMinutes = 480
+
+[cors]
+origins = ["http://localhost:5173"]
+
+[page]
+defaultSize = 20
+maxSize     = 100
+
+[school]
+name     = "1-sonli umumta'lim maktabi"
+timezone = "Asia/Tashkent"

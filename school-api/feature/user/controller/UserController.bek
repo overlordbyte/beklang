@@ -1,0 +1,27 @@
+import core.AdminOnly;
+
+@Controller("/users")
+@AdminOnly
+unit UserController {
+
+    /// Foydalanuvchilar ro'yxati
+    @Get
+    list -> ListUsers;
+
+    /// Bitta foydalanuvchi
+    @Get("/{id}")
+    get -> GetUser;
+
+    /// Foydalanuvchi yaratish
+    @Post
+    @Status(201)
+    create -> CreateUser;
+
+    /// Foydalanuvchini o'zgartirish
+    @Patch("/{id}")
+    update -> UpdateUser;
+
+    /// Bloklash yoki blokdan chiqarish
+    @Put("/{id}/status")
+    setStatus -> SetUserStatus;
+}

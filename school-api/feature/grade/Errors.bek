@@ -1,0 +1,5 @@
+// `grade` feature'ining error'lari
+
+error GradeDateOutOfTerm(Date gradedOn, Date termStartsOn, Date termEndsOn) = 422 "Baho sanasi {gradedOn} chorak ichida emas: {termStartsOn} — {termEndsOn}";
+error GradeNotFound(Long id)                                                = 404 "Baho topilmadi: {id}";
+error NotTeachingSubject(Long subjectId, Long classroomId)                  = 403 "Siz bu sinfda {subjectId}-fandan dars bermaysiz";

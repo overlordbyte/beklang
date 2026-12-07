@@ -1,0 +1,11 @@
+import core.AuthUser;
+
+@UseCase
+unit ListMyChildren {
+    @Inject StudentRepository students;
+
+    List<StudentResponse> run(AuthUser me) {
+        Long guardianId = me.guardianId or throw Forbidden;
+        return students.rowsOfGuardian(guardianId) as List<StudentResponse>;
+    }
+}

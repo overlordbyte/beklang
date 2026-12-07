@@ -1,0 +1,12 @@
+// Joriy foydalanuvchi. Token ichida keladi, login paytida to'ldiriladi.
+@Principal
+data AuthUser {
+    Long id;
+
+    @Role
+    UserRole role;
+
+    @Optional Long teacherId;    // role = TEACHER bo'lsa
+    @Optional Long studentId;    // role = STUDENT bo'lsa
+    @Optional Long guardianId;   // role = PARENT bo'lsa
+}

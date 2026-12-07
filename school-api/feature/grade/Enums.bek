@@ -1,0 +1,2 @@
+// EXAM va FINAL o'rtacha bahoda ikki barobar og'irlikka ega
+enum GradeType { CLASSWORK, HOMEWORK, QUIZ, EXAM, FINAL }

@@ -1,0 +1,2 @@
+// Moliya bilan ishlaydiganlar
+annotation FinanceStaff = @Roles(ADMIN, ACCOUNTANT) @Use(AuditFilter);

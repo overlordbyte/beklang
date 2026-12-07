@@ -1,0 +1,13 @@
+@DbModel(notFound = SubjectNotFound)
+data Subject {
+    Long id;
+
+    String code;
+
+    String name;
+
+    @Optional
+    String description;
+
+    DateTime createdAt;
+}

@@ -1,0 +1,25 @@
+import core.StaffOnly;
+
+@Controller("/attendance")
+unit AttendanceController {
+
+    /// Dars bo'yicha davomatni belgilash (qayta yuborilsa — tuzatiladi)
+    @Put("/lessons/{lessonId}")
+    @StaffOnly
+    mark -> MarkAttendance;
+
+    /// Dars jurnali: sinf ro'yxati va kimning holati qanday
+    @Get("/lessons/{lessonId}")
+    @StaffOnly
+    sheet(@Query("day") Date lessonDate) -> GetAttendanceSheet;
+
+    /// O'quvchining davomat tarixi
+    @Get("/students/{studentId}")
+    @Authenticated
+    records -> ListStudentAttendance;
+
+    /// O'quvchining chorak bo'yicha davomat ko'rsatkichi
+    @Get("/students/{studentId}/summary")
+    @Authenticated
+    summary -> GetAttendanceSummary;
+}

@@ -1,0 +1,4 @@
+@ApiModel
+data UserResponse from User {
+    omit updatedAt;
+}

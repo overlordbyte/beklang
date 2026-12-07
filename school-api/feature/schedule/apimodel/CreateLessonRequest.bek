@@ -1,0 +1,18 @@
+@ApiModel
+data CreateLessonRequest {
+    @Optional
+    Long termId;            // berilmasa bugungi chorak
+
+    Long classroomId;
+    Long subjectId;
+    Long teacherId;
+
+    Weekday weekday;
+    Time startsAt;
+    Time endsAt;
+
+    @Optional @Trim @Length(max = 20)
+    String room;
+
+    rule endsAfterStart: endsAt > startsAt;
+}

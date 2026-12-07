@@ -1,0 +1,8 @@
+table student_guardians {
+    student_id   bigint                  not null references public.students (id);
+    guardian_id  bigint                  not null references public.guardians (id);
+    relation     enum(GuardianRelation)  not null;
+    is_primary   boolean                 not null default false;
+
+    primary key (student_id, guardian_id) -> GuardianAlreadyLinked;
+}

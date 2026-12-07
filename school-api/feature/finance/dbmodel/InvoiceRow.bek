@@ -1,0 +1,8 @@
+@DbModel
+data InvoiceRow from Invoice {
+    Decimal remaining;
+    String studentName;
+
+    @Optional
+    String classroomName;
+}

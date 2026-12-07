@@ -1,0 +1,21 @@
+@DbModel(notFound = GradeNotFound)
+data Grade {
+    Long id;
+
+    Long studentId;
+    Long subjectId;
+    Long termId;
+    Long teacherId;
+
+    Integer value;              // 1..5
+    GradeType type;
+    Date gradedOn;
+
+    @Optional
+    String comment;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+}

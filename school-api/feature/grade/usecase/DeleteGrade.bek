@@ -1,0 +1,19 @@
+import core.AuthUser;
+import core.UserRole;
+
+@UseCase
+unit DeleteGrade {
+    @Inject GradeRepository grades;
+
+    @Transactional
+    void run(Long id, AuthUser me) {
+        Grade grade = grades.get(id);
+
+        if (me.role != UserRole.ADMIN && me.teacherId != grade.teacherId) {
+            throw Forbidden;
+        }
+
+        grades.deleteById(id);
+        log.info("baho {id} o'chirildi, o'chirgan: {me.id}");
+    }
+}

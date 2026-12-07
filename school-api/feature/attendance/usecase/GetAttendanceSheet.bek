@@ -1,0 +1,24 @@
+import core.AccessService;
+import core.AuthUser;
+import schedule.LessonRepository;
+import schedule.LessonResponse;
+import schedule.LessonRow;
+
+@UseCase
+unit GetAttendanceSheet {
+    @Inject AttendanceRepository attendance;
+    @Inject LessonRepository lessons;
+    @Inject AccessService access;
+
+    AttendanceSheetResponse run(Long lessonId, Date lessonDate, AuthUser me) {
+        LessonRow lesson = lessons.row(lessonId);
+        access.requireClassroomAccess(me, lesson.classroomId);
+
+        List<AttendanceSheetRow> sheet = attendance.sheet(lessonId, lesson.classroomId, lessonDate);
+        return AttendanceSheetResponse {
+            lesson     = lesson as LessonResponse,
+            lessonDate,
+            students   = sheet as List<AttendanceSheetItemResponse>,
+        };
+    }
+}

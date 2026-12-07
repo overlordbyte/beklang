@@ -1,0 +1,7 @@
+@Repository
+unit ClassroomRepository {
+    @Inject
+    @Expose(insert, update, deleteById, get, require, summary, lock, search,
+            existsByIdAndHomeroomTeacherId as isHomeroomOf)
+    ClassroomMapper mapper;
+}

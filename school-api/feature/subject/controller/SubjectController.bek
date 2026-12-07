@@ -1,0 +1,26 @@
+import core.AdminOnly;
+
+@Controller("/subjects")
+unit SubjectController {
+
+    /// Fanlar ro'yxati
+    @Get
+    @Authenticated
+    list -> ListSubjects;
+
+    /// Yangi fan
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateSubject;
+
+    /// Fanni o'zgartirish
+    @Patch("/{id}")
+    @AdminOnly
+    update -> UpdateSubject;
+
+    /// Fanni o'chirish
+    @Delete("/{id}")
+    @AdminOnly
+    delete -> DeleteSubject;
+}

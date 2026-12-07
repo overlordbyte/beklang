@@ -1,0 +1,8 @@
+@UseCase
+unit GetCurrentTerm {
+    @Inject AcademicYearRepository years;
+
+    TermResponse run() {
+        return years.currentTerm() as TermResponse;
+    }
+}

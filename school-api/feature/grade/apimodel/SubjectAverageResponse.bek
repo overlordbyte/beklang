@@ -1,0 +1,2 @@
+@ApiModel
+data SubjectAverageResponse from SubjectAverage { }

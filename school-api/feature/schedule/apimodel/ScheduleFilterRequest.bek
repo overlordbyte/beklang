@@ -1,0 +1,8 @@
+@ApiModel
+@Optional
+data ScheduleFilterRequest {
+    Long termId;
+    Long classroomId;
+    Long teacherId;
+    Weekday weekday;
+}

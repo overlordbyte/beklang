@@ -1,0 +1,11 @@
+@ApiModel
+@Partial
+data UpdateGradeRequest {
+    @Min(1) @Max(5)
+    Integer value;
+
+    GradeType type;
+
+    @Trim @Length(max = 255)
+    String comment;
+}

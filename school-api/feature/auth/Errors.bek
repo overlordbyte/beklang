@@ -1,0 +1,6 @@
+// `auth` feature'ining error'lari
+
+error AccountBlocked     = 403 "Hisob bloklangan";
+// Email yoki parol xato. Qaysi biri xatoligi ataylab aytilmaydi.
+error InvalidCredentials = 401 "Email yoki parol noto'g'ri";
+error WrongPassword      = 422 "Joriy parol noto'g'ri";

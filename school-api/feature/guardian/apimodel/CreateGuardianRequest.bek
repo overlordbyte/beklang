@@ -1,0 +1,19 @@
+import core.PersonName;
+
+@ApiModel
+data CreateGuardianRequest {
+    @PersonName
+    String fullName;
+
+    @Trim @Phone
+    String phone;
+
+    @Optional @Trim @Lower @Email
+    String email;
+
+    @Optional @Trim @Length(max = 255)
+    String address;
+
+    @Optional
+    Long userId;
+}

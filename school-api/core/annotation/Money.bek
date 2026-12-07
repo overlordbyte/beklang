@@ -1,0 +1,1 @@
+annotation Money = @Min(0) @Max(1000000000);

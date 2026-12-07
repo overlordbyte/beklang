@@ -1,0 +1,7 @@
+@Job
+unit FinanceJobs {
+
+    /// Har kuni 00:05 da (`[job] timezone` bo'yicha) muddati o'tgan hisoblarni belgilaydi
+    @Cron("5 0 * * *")
+    markOverdue -> MarkOverdueInvoices;
+}

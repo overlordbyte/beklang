@@ -1,0 +1,8 @@
+@UseCase
+unit ListClassrooms {
+    @Inject ClassroomRepository classrooms;
+
+    Page<ClassroomResponse> run(ClassroomFilterRequest filter, PageRequest page) {
+        return classrooms.search(filter, page) as Page<ClassroomResponse>;
+    }
+}

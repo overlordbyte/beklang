@@ -1,0 +1,18 @@
+import core.UserRole;
+import core.UserRoleMismatch;
+
+@Repository
+unit UserRepository {
+    @Inject
+    @Expose(insert, update, get, findByEmail, search, setStatus, touchLogin, setPassword)
+    UserMapper mapper;
+
+    /// Foydalanuvchi mavjud va roli kutilgandek ekanini tekshiradi
+    User requireRole(Long id, UserRole expected) {
+        User user = mapper.get(id);
+        if (user.role != expected) {
+            throw UserRoleMismatch(id, expected);
+        }
+        return user;
+    }
+}

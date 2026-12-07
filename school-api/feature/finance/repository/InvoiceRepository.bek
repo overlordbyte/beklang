@@ -1,0 +1,10 @@
+@Repository
+unit InvoiceRepository {
+    @Inject
+    @Expose(insert, insertAll, update, get, lock, search, markOverdue, summary)
+    InvoiceMapper invoices;
+
+    @Inject
+    @Expose(insert as insertPayment)
+    PaymentMapper payments;
+}

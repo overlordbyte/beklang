@@ -1,0 +1,22 @@
+@Mapper(Term)
+@Crud(only = [insert, get])
+unit TermMapper {
+
+    map public.terms {
+        id             = id;
+        academicYearId = academic_year_id;
+        number         = number;
+        name           = name;
+        startsOn       = starts_on;
+        endsOn         = ends_on;
+    }
+
+    @Optional
+    Term findCurrent(Date today) sql {
+        SELECT t.*
+        FROM terms t
+        JOIN academic_years y ON y.id = t.academic_year_id
+        WHERE y.is_current = true
+          AND :today BETWEEN t.starts_on AND t.ends_on
+    }
+}

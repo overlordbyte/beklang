@@ -1,0 +1,9 @@
+@ApiModel
+data CreateTeacherRequest {
+    Long userId;
+
+    @Optional @Trim @Length(max = 120)
+    String specialization;
+
+    Date hiredOn;
+}

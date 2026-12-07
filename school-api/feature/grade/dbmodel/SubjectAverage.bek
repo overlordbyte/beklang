@@ -1,0 +1,7 @@
+@DbModel
+data SubjectAverage {
+    Long subjectId;
+    String subjectName;
+    Decimal average;
+    Integer gradeCount;
+}

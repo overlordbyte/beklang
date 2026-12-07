@@ -1,0 +1,7 @@
+// So'rov modeli: dars + fan, o'qituvchi va sinf nomlari
+@DbModel
+data LessonRow from Lesson {
+    String subjectName;
+    String teacherName;
+    String classroomName;
+}

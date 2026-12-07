@@ -1,0 +1,54 @@
+import core.AdminOnly;
+import core.FinanceStaff;
+
+@Controller("/invoices")
+unit InvoiceController {
+
+    /// Hisoblar ro'yxati
+    @Get
+    @FinanceStaff
+    list -> ListInvoices;
+
+    /// O'quv yili bo'yicha moliyaviy hisobot
+    @Get("/summary")
+    @FinanceStaff
+    summary -> GetFinanceSummary;
+
+    /// O'quvchining hisoblari (ota-ona ham ko'radi)
+    @Get("/students/{studentId}")
+    @Authenticated
+    ofStudent -> ListStudentInvoices;
+
+    /// Bitta hisob va uning to'lovlari
+    @Get("/{id}")
+    @Authenticated
+    get -> GetInvoice;
+
+    /// Bitta o'quvchiga hisob yozish
+    @Post
+    @Status(201)
+    @FinanceStaff
+    create -> IssueInvoice;
+
+    /// Butun sinfga hisob yozish
+    @Post("/classroom")
+    @Status(201)
+    @FinanceStaff
+    createForClassroom -> IssueClassroomInvoices;
+
+    /// To'lov qabul qilish
+    @Post("/{invoiceId}/payments")
+    @Status(201)
+    @FinanceStaff
+    pay -> PayInvoice;
+
+    /// Hisobni bekor qilish
+    @Delete("/{id}")
+    @FinanceStaff
+    cancel -> CancelInvoice;
+
+    /// Muddati o'tgan hisoblarni hozir belgilash (odatda buni OverdueInvoicesJob qiladi)
+    @Post("/overdue-check")
+    @AdminOnly
+    overdueCheck -> MarkOverdueInvoices;
+}

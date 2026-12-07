@@ -1,0 +1,7 @@
+@ApiModel
+data ChangeStudentStatusRequest {
+    StudentStatus status;
+
+    @Optional @Trim @Length(max = 500)
+    String reason;
+}

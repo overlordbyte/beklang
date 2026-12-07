@@ -1,0 +1,30 @@
+@Mapper(Teacher)
+@Crud(only = [insert, update, require, findByUserId])
+unit TeacherMapper {
+
+    map public.teachers {
+        id             = id;
+        userId         = user_id;
+        specialization = specialization;
+        hiredOn        = hired_on;
+        createdAt      = created_at;
+        updatedAt      = updated_at;
+    }
+
+    // JOIN'ni o'zimiz yozamiz: alias bog'lanish nomi bilan bir xil, shuning uchun @With kerak emas.
+    // @Optional emas: qator topilmasa TeacherNotFound(id) o'zi chiqadi.
+    Teacher get(Long id) sql {
+        SELECT t.*, account.*
+        FROM teachers t
+        JOIN users account ON account.id = t.user_id
+        WHERE t.id = :id
+    }
+
+    @Sort(allow = [hiredOn, createdAt], default = "-createdAt")
+    Page<Teacher> search(TeacherFilterRequest f, PageRequest page) sql {
+        SELECT t.*, account.*
+        FROM teachers t
+        JOIN users account ON account.id = t.user_id
+        WHERE (account.full_name ILIKE %:f.search?% OR t.specialization ILIKE %:f.search?%)
+    }
+}

@@ -1,0 +1,45 @@
+import core.AuthConfig;
+import core.AuthUser;
+import guardian.GuardianRepository;
+import student.StudentRepository;
+import teacher.TeacherRepository;
+import user.User;
+import user.UserRepository;
+
+@UseCase
+unit LoginUser {
+    @Inject UserRepository users;
+    @Inject TeacherRepository teachers;
+    @Inject StudentRepository students;
+    @Inject GuardianRepository guardians;
+    @Inject AuthConfig config;
+
+    @Transactional
+    TokenResponse run(LoginRequest request) {
+        User user = users.findByEmail(request.email) or throw InvalidCredentials;
+
+        if (!hash.verify(request.password, user.password)) {
+            throw InvalidCredentials;
+        }
+        if (user.status == BLOCKED) {
+            throw AccountBlocked;
+        }
+
+        DateTime expiresAt = time.now().plusMinutes(config.tokenMinutes);
+        String token = jwt.sign(principalOf(user), config.secret, expiresAt);
+
+        users.touchLogin(user.id);
+        return TokenResponse { accessToken = token, expiresAt, role = user.role };
+    }
+
+    // Tokenga rolga mos profil id'si ham yoziladi: keyin har so'rovda bazaga borish shart emas
+    private AuthUser principalOf(User user) {
+        return AuthUser {
+            id         = user.id,
+            role       = user.role,
+            teacherId  = teachers.findByUserId(user.id)?.id,
+            studentId  = students.findByUserId(user.id)?.id,
+            guardianId = guardians.findByUserId(user.id)?.id,
+        };
+    }
+}

@@ -1,0 +1,11 @@
+@UseCase
+unit UpdateStudent {
+    @Inject StudentRepository students;
+
+    @Transactional
+    StudentResponse run(Long id, UpdateStudentRequest request) {
+        Student student = students.get(id);
+        students.update(student with request);
+        return students.row(id) as StudentResponse;
+    }
+}

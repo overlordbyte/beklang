@@ -1,0 +1,14 @@
+@UseCase
+unit CreateUser {
+    @Inject UserRepository users;
+
+    @Transactional
+    UserResponse run(CreateUserRequest request) {
+        User user = users.insert(request as new User {
+            password = hash.password(request.password),
+        });
+
+        log.info("yangi foydalanuvchi: {user.id} ({user.role})");
+        return user as UserResponse;
+    }
+}

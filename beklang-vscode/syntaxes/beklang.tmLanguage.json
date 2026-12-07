@@ -1,0 +1,724 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "BekLang",
+  "scopeName": "source.beklang",
+  "fileTypes": [
+    "bek"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#import"
+    },
+    {
+      "include": "#error-declaration"
+    },
+    {
+      "include": "#sql-block"
+    },
+    {
+      "include": "#annotation-declaration"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#sql-block"
+        },
+        {
+          "include": "#annotation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#rule"
+        },
+        {
+          "include": "#table-map"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#binding"
+        },
+        {
+          "include": "#lambda"
+        },
+        {
+          "include": "#module"
+        },
+        {
+          "include": "#member"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#function"
+        },
+        {
+          "include": "#enum-constant"
+        },
+        {
+          "include": "#type-name"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#identifier"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.beklang",
+          "begin": "///",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.beklang"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "match": "`[^`]*`",
+              "name": "markup.inline.raw.beklang"
+            }
+          ]
+        },
+        {
+          "name": "comment.line.double-slash.beklang",
+          "begin": "//",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.beklang"
+            }
+          },
+          "end": "$"
+        },
+        {
+          "name": "comment.block.beklang",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.beklang"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.beklang"
+            }
+          }
+        }
+      ]
+    },
+    "annotation-declaration": {
+      "match": "^\\s*(annotation)\\s+([A-Z]\\w*)\\s*(=)",
+      "captures": {
+        "1": {
+          "name": "storage.type.annotation-declaration.beklang"
+        },
+        "2": {
+          "name": "entity.name.type.annotation.beklang"
+        },
+        "3": {
+          "name": "keyword.operator.assignment.beklang"
+        }
+      }
+    },
+    "declaration": {
+      "match": "\\b(data|unit|enum)\\s+([A-Za-z_]\\w*)(?:\\s+(from)\\s+([A-Z]\\w*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.$1.beklang"
+        },
+        "2": {
+          "name": "entity.name.type.class.beklang"
+        },
+        "3": {
+          "name": "keyword.other.from.beklang"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.beklang"
+        }
+      }
+    },
+    "annotation": {
+      "match": "(@)([A-Za-z_]\\w*)",
+      "captures": {
+        "0": {
+          "name": "meta.annotation.beklang"
+        },
+        "1": {
+          "name": "punctuation.definition.annotation.beklang storage.type.annotation.beklang"
+        },
+        "2": {
+          "name": "storage.type.annotation.beklang"
+        }
+      }
+    },
+    "string": {
+      "name": "string.quoted.double.beklang",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.beklang"
+        }
+      },
+      "end": "\"|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.beklang"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.beklang",
+          "match": "\\\\[\\\\\"{}nrt0]"
+        },
+        {
+          "name": "variable.other.config.beklang",
+          "match": "\\$\\{[\\w.]+\\}"
+        },
+        {
+          "name": "meta.embedded.line.interpolation.beklang",
+          "contentName": "source.beklang",
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.beklang"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.beklang"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.duration.beklang",
+          "match": "\\b\\d+(ms|s|m|h|d)\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.beklang",
+          "match": "\\b\\d[\\d_]*\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.beklang",
+          "match": "\\b\\d[\\d_]*\\b"
+        }
+      ]
+    },
+    "rule": {
+      "match": "\\b(rule)\\s+([a-z]\\w*)\\s*(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.rule.beklang"
+        },
+        "2": {
+          "name": "entity.name.function.rule.beklang"
+        },
+        "3": {
+          "name": "punctuation.separator.colon.beklang"
+        }
+      }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "storage.type.$1.beklang",
+          "match": "\\b(data|unit|enum|annotation|error|event)\\b"
+        },
+        {
+          "name": "keyword.other.emit.beklang",
+          "match": "\\b(emit)\\b(?=\\s+[A-Z])"
+        },
+        {
+          "name": "keyword.control.flow.beklang",
+          "match": "\\b(if|else|for|in|while|match|return|throw|try|catch|finally|break|continue)\\b"
+        },
+        {
+          "name": "keyword.control.optional.beklang",
+          "match": "\\b(or)\\b"
+        },
+        {
+          "name": "keyword.operator.expression.$1.beklang",
+          "match": "\\b(as|with|new)\\b"
+        },
+        {
+          "name": "keyword.other.$1.beklang",
+          "match": "\\b(from|pick|omit|var|sql)\\b"
+        },
+        {
+          "name": "keyword.other.map-block.beklang",
+          "match": "\\bmap(?=\\s*\\{)"
+        },
+        {
+          "name": "storage.modifier.beklang",
+          "match": "\\b(private|internal)\\b"
+        },
+        {
+          "name": "constant.language.boolean.beklang",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.beklang",
+          "match": "\\bnull\\b"
+        },
+        {
+          "name": "keyword.other.test.beklang",
+          "match": "^\\s*(given|expect|verify)\\b|\\b(returns|emitted|once|never)\\b"
+        }
+      ]
+    },
+    "lambda": {
+      "match": "\\b([a-z]\\w*)\\s*(->)",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.lambda.beklang"
+        },
+        "2": {
+          "name": "storage.type.function.arrow.beklang"
+        }
+      }
+    },
+    "module": {
+      "match": "\\b(log|time|hash|jwt|json|storage|uuid|permission|rbac)\\s*(?=\\.)",
+      "captures": {
+        "1": {
+          "name": "support.class.module.beklang"
+        }
+      }
+    },
+    "member": {
+      "patterns": [
+        {
+          "match": "(\\??\\.)\\s*([a-z]\\w*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.beklang"
+            },
+            "2": {
+              "name": "entity.name.function.member.beklang"
+            }
+          }
+        },
+        {
+          "match": "(\\??\\.)\\s*([A-Z][A-Z0-9_]+)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.beklang"
+            },
+            "2": {
+              "name": "variable.other.enummember.beklang"
+            }
+          }
+        },
+        {
+          "match": "(\\??\\.)\\s*([a-z]\\w*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.beklang"
+            },
+            "2": {
+              "name": "variable.other.property.beklang"
+            }
+          }
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.beklang",
+          "match": "\\b(Integer|Long|Double|Decimal|Boolean|String|UUID|Date|Time|DateTime|Duration|Json|Bytes|File)\\b"
+        },
+        {
+          "name": "support.type.collection.beklang",
+          "match": "\\b(List|Set|Map)\\b"
+        },
+        {
+          "name": "storage.type.void.beklang",
+          "match": "\\bvoid\\b"
+        },
+        {
+          "name": "support.type.builtin.beklang",
+          "match": "\\b(Page|PageRequest|Slice|CursorRequest|Request|Response|Next|Weekday)\\b"
+        },
+        {
+          "name": "support.type.error.builtin.beklang",
+          "match": "\\b(BadRequest|Unauthorized|Forbidden|NotFound|ValidationFailed|TooManyRequests|InternalError)\\b"
+        }
+      ]
+    },
+    "function": {
+      "match": "\\b([a-z]\\w*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.beklang"
+        }
+      }
+    },
+    "enum-constant": {
+      "name": "variable.other.enummember.beklang",
+      "match": "\\b[A-Z][A-Z0-9_]+\\b"
+    },
+    "type-name": {
+      "name": "entity.name.type.beklang",
+      "match": "\\b[A-Z][A-Za-z0-9]*\\b"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.safe-navigation.beklang",
+          "match": "\\?\\."
+        },
+        {
+          "name": "storage.type.function.arrow.beklang",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.range.beklang",
+          "match": "\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.beklang",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.logical.beklang",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.assignment.beklang",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.beklang",
+          "match": "[-+*/%]"
+        },
+        {
+          "name": "keyword.operator.relational.beklang",
+          "match": "[<>]"
+        },
+        {
+          "name": "keyword.operator.optional.beklang",
+          "match": "\\?"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.beklang",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.beklang",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.colon.beklang",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.section.block.begin.beklang",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.beklang",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.section.parens.begin.beklang",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.beklang",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.section.brackets.begin.beklang",
+          "match": "\\["
+        },
+        {
+          "name": "punctuation.section.brackets.end.beklang",
+          "match": "\\]"
+        }
+      ]
+    },
+    "identifier": {
+      "name": "variable.other.readwrite.beklang",
+      "match": "\\b[a-z_]\\w*\\b"
+    },
+    "sql-block": {
+      "name": "meta.sql-block.beklang",
+      "begin": "\\b(sql)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.sql.beklang"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.beklang"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.beklang"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "include": "#sql-content"
+        }
+      ]
+    },
+    "sql-content": {
+      "patterns": [
+        {
+          "include": "#sql-if"
+        },
+        {
+          "include": "#sql-else"
+        },
+        {
+          "include": "#sql-nested"
+        },
+        {
+          "include": "#sql-param"
+        },
+        {
+          "include": "#sql-star"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "sql-if": {
+      "begin": "(#if)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.beklang"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.beklang"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.beklang"
+        }
+      },
+      "contentName": "source.beklang",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "sql-else": {
+      "name": "keyword.control.directive.beklang",
+      "match": "#else\\b"
+    },
+    "sql-nested": {
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.beklang"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.beklang"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#sql-content"
+        }
+      ]
+    },
+    "sql-param": {
+      "match": "(%)?(?<!:)(:)(?!:)([A-Za-z_][\\w]*(?:\\.[A-Za-z_]\\w*)*)(\\?)?(%)?",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.like.beklang"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.beklang"
+        },
+        "3": {
+          "name": "variable.parameter.sql.beklang"
+        },
+        "4": {
+          "name": "keyword.operator.optional.beklang"
+        },
+        "5": {
+          "name": "keyword.operator.like.beklang"
+        }
+      }
+    },
+    "sql-star": {
+      "match": "\\b([a-z_]\\w*)(\\.)(\\*)",
+      "captures": {
+        "1": {
+          "name": "variable.other.alias.sql"
+        },
+        "2": {
+          "name": "punctuation.accessor.sql"
+        },
+        "3": {
+          "name": "keyword.operator.star.sql"
+        }
+      }
+    },
+    "import": {
+      "name": "meta.import.beklang",
+      "match": "^\\s*(import)\\s+([a-z][a-z0-9-]*)\\s*(\\.)\\s*([A-Z]\\w*)\\s*(;)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.import.beklang"
+        },
+        "2": {
+          "name": "entity.name.namespace.beklang"
+        },
+        "3": {
+          "name": "punctuation.accessor.beklang"
+        },
+        "4": {
+          "name": "entity.name.type.beklang"
+        },
+        "5": {
+          "name": "punctuation.terminator.statement.beklang"
+        }
+      }
+    },
+    "error-declaration": {
+      "name": "meta.error.declaration.beklang",
+      "begin": "^\\s*(error|event)\\s+([A-Z]\\w*)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.$1.beklang"
+        },
+        "2": {
+          "name": "entity.name.type.class.error.beklang"
+        }
+      },
+      "end": ";",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.terminator.statement.beklang"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(=)\\s*(\\d{3})",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.assignment.beklang"
+            },
+            "2": {
+              "name": "constant.numeric.status.beklang"
+            }
+          }
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#annotation"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#type-name"
+        },
+        {
+          "include": "#identifier"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "table-map": {
+      "match": "\\b(map)\\s+(?:([a-z_]\\w*)(\\.))?(?:([a-z_]\\w*)(\\.))?([a-z_]\\w*)\\s*(?=\\{)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.map-block.beklang"
+        },
+        "2": {
+          "name": "entity.name.namespace.schema.beklang"
+        },
+        "3": {
+          "name": "punctuation.accessor.beklang"
+        },
+        "4": {
+          "name": "entity.name.namespace.schema.beklang"
+        },
+        "5": {
+          "name": "punctuation.accessor.beklang"
+        },
+        "6": {
+          "name": "entity.name.type.table.beklang"
+        }
+      }
+    },
+    "binding": {
+      "match": "^\\s*([a-z]\\w*)\\s*(->)\\s*([A-Z]\\w*)\\s*(;)",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.binding.beklang"
+        },
+        "2": {
+          "name": "storage.type.function.arrow.binding.beklang"
+        },
+        "3": {
+          "name": "entity.name.type.class.usecase.beklang"
+        },
+        "4": {
+          "name": "punctuation.terminator.statement.beklang"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+@UseCase
+unit GetUser {
+    @Inject UserRepository users;
+
+    UserResponse run(Long id) {
+        return users.get(id) as UserResponse;
+    }
+}

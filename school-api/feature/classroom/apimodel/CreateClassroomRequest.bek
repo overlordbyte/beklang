@@ -1,0 +1,20 @@
+@ApiModel
+data CreateClassroomRequest {
+    @Optional
+    Long academicYearId;          // berilmasa joriy o'quv yili
+
+    @Trim @Upper @Pattern("^\\d{1,2}-[A-Z]$")
+    String name;
+
+    @Min(1) @Max(11)
+    Integer gradeLevel;
+
+    @Optional
+    Long homeroomTeacherId;
+
+    @Optional @Trim @Length(max = 20)
+    String room;
+
+    @Min(1) @Max(50)
+    Integer capacity = 30;
+}

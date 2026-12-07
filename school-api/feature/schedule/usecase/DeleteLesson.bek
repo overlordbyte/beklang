@@ -1,0 +1,11 @@
+@UseCase
+unit DeleteLesson {
+    @Inject LessonRepository lessons;
+
+    @Transactional
+    void run(Long id) {
+        if (!lessons.deleteById(id)) {
+            throw LessonNotFound(id);
+        }
+    }
+}

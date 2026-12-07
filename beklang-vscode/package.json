@@ -1,0 +1,337 @@
+{
+  "name": "beklang",
+  "displayName": "BekLang",
+  "description": "BekLang v0.3: sintaksis ranglari, SQL va map bloklari, baza sxemasi (.bekdb) va hash tekshiruvi, yo'llar va parametr manbalari, IntelliJ uslubidagi navigatsiya va avtomatik import",
+  "version": "0.5.0",
+  "publisher": "beklang",
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "galleryBanner": {
+    "color": "#1F2328",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "beklang",
+    "bek",
+    "backend",
+    "uzbek"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.bek",
+    "workspaceContains:bek.toml",
+    "workspaceContains:**/*.bekdb"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Ishonchsiz papkada `bek` buyruqlari terminalda ishga tushirilmaydi."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "beklang",
+        "aliases": [
+          "BekLang",
+          "bek"
+        ],
+        "extensions": [
+          ".bek"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/bek-file.svg",
+          "dark": "./icons/bek-file.svg"
+        }
+      },
+      {
+        "id": "beklang-db",
+        "aliases": [
+          "BekLang DB",
+          "bekdb"
+        ],
+        "extensions": [
+          ".bekdb"
+        ],
+        "configuration": "./language-configuration-db.json",
+        "icon": {
+          "light": "./icons/bekdb-file.svg",
+          "dark": "./icons/bekdb-file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "beklang",
+        "scopeName": "source.beklang",
+        "path": "./syntaxes/beklang.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.sql": "sql"
+        }
+      },
+      {
+        "language": "beklang-db",
+        "scopeName": "source.bekdb",
+        "path": "./syntaxes/bekdb.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "beklang",
+        "path": "./snippets/beklang.code-snippets"
+      },
+      {
+        "language": "beklang-db",
+        "path": "./snippets/bekdb.code-snippets"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "beklang",
+          "title": "BekLang",
+          "icon": "icons/bek-mono.svg"
+        }
+      ]
+    },
+    "views": {
+      "beklang": [
+        {
+          "id": "beklang.project",
+          "name": "Loyiha",
+          "icon": "icons/bek-mono.svg"
+        },
+        {
+          "id": "beklang.routes",
+          "name": "Yo'llar",
+          "icon": "icons/bek-mono.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "beklang.project",
+        "contents": "Bu papkada .bek fayl topilmadi.\n[Yangi e'lon yaratish](command:beklang.newFile)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "beklang.newFile",
+        "title": "Yangi e'lon (bek gen)",
+        "category": "BekLang",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "beklang.run",
+        "title": "bek run",
+        "category": "BekLang",
+        "icon": "$(play)"
+      },
+      {
+        "command": "beklang.dev",
+        "title": "bek dev",
+        "category": "BekLang",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "beklang.check",
+        "title": "bek check",
+        "category": "BekLang",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "beklang.test",
+        "title": "bek test",
+        "category": "BekLang",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "beklang.fmt",
+        "title": "bek fmt",
+        "category": "BekLang"
+      },
+      {
+        "command": "beklang.routes",
+        "title": "bek routes",
+        "category": "BekLang"
+      },
+      {
+        "command": "beklang.reindex",
+        "title": "Indeksni qayta yig'ish",
+        "category": "BekLang",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "beklang.refreshViews",
+        "title": "Panelni yangilash",
+        "category": "BekLang",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "beklang.optimizeImports",
+        "title": "Optimize Imports",
+        "category": "BekLang",
+        "icon": "$(list-ordered)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "beklang.newFile",
+          "when": "view == beklang.project",
+          "group": "navigation@1"
+        },
+        {
+          "command": "beklang.check",
+          "when": "view == beklang.project",
+          "group": "navigation@2"
+        },
+        {
+          "command": "beklang.reindex",
+          "when": "view == beklang.project",
+          "group": "navigation@3"
+        },
+        {
+          "command": "beklang.run",
+          "when": "view == beklang.routes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "beklang.refreshViews",
+          "when": "view == beklang.routes",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "command": "beklang.run",
+          "when": "resourceLangId == beklang",
+          "group": "navigation@1"
+        },
+        {
+          "command": "beklang.dev",
+          "when": "resourceLangId == beklang",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "beklang.newFile",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "beklang.run",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "beklang.dev",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "beklang.check",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "beklang.test",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "beklang.fmt",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "beklang.routes",
+          "when": "isWorkspaceTrusted"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "beklang.optimizeImports",
+          "when": "editorLangId == beklang",
+          "group": "1_modification@9"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "beklang.run",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "editorLangId == beklang"
+      },
+      {
+        "command": "beklang.optimizeImports",
+        "key": "ctrl+alt+o",
+        "mac": "ctrl+alt+o",
+        "when": "editorLangId == beklang && editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "BekLang",
+      "properties": {
+        "beklang.diagnostics.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Spetsifikatsiya v0.3 qoidalarini (tuzilma, qatlamlar, bog'lanishlar, jadval map'i, SQL, tranzaksiya) tahrirlash paytida tekshirish."
+        },
+        "beklang.bekPath": {
+          "type": "string",
+          "default": "bek",
+          "description": "`bek` buyrug'ining yo'li."
+        },
+        "beklang.imports.addOnTheFly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Yozish paytida yetishmagan import'larni avtomatik qo'shish (IntelliJ: Add unambiguous imports on the fly). BekLang'da nomlar yagona, shuning uchun import doim bir ma'noli."
+        },
+        "beklang.imports.optimizeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Saqlashda import'larni optimallashtirish: keraksizlarini o'chirish, yetishmaganlarini qo'shish, tartiblash."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[beklang]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": "active",
+        "editor.semanticHighlighting.enabled": true
+      }
+    },
+    "colors": [
+      {
+        "id": "beklang.annotationForeground",
+        "description": "BekLang annotation'lari rangi (@UseCase, @Inject, @Get ...)",
+        "defaults": {
+          "dark": "#E5C07B",
+          "light": "#A67C00",
+          "highContrast": "#FFD700",
+          "highContrastLight": "#7A5C00"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "logo": "node scripts/make-logo.js",
+    "test": "node test/run.js && node test/e2e.js",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --no-rewrite-relative-links"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  }
+}

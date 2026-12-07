@@ -1,0 +1,13 @@
+@UseCase
+unit MarkOverdueInvoices {
+    @Inject InvoiceRepository invoices;
+
+    @Transactional
+    OverdueCheckResponse run() {
+        Integer marked = invoices.markOverdue(time.today());
+        if (marked > 0) {
+            log.info("{marked} ta hisob muddati o'tgan deb belgilandi");
+        }
+        return OverdueCheckResponse { markedOverdue = marked };
+    }
+}

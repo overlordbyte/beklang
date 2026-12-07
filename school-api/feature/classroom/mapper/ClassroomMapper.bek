@@ -1,0 +1,61 @@
+@Mapper(Classroom)
+@Crud(only = [insert, update, get, require, deleteById])
+unit ClassroomMapper {
+
+    map public.classrooms {
+        id                = id;
+        academicYearId    = academic_year_id;
+        name              = name;
+        gradeLevel        = grade_level;
+        homeroomTeacherId = homeroom_teacher_id;
+        room              = room;
+        capacity          = capacity;
+        createdAt         = created_at;
+        updatedAt         = updated_at;
+    }
+
+    ClassroomSummary summary(Long id) sql {
+        SELECT c.*,
+               (SELECT count(*)::int FROM students s
+                 WHERE s.classroom_id = c.id AND s.status = 'ACTIVE') AS student_count,
+               y.name      AS academic_year_name,
+               u.full_name AS homeroom_teacher_name
+        FROM classrooms c
+        JOIN academic_years y ON y.id = c.academic_year_id
+        LEFT JOIN teachers t  ON t.id = c.homeroom_teacher_id
+        LEFT JOIN users u     ON u.id = t.user_id
+        WHERE c.id = :id
+    } map {
+        studentCount        = student_count;
+        academicYearName    = academic_year_name;
+        homeroomTeacherName = homeroom_teacher_name;
+    }
+
+    @Sort(allow = [name, gradeLevel], default = "gradeLevel")
+    Page<ClassroomSummary> search(ClassroomFilterRequest f, PageRequest page) sql {
+        SELECT c.*,
+               (SELECT count(*)::int FROM students s
+                 WHERE s.classroom_id = c.id AND s.status = 'ACTIVE') AS student_count,
+               y.name      AS academic_year_name,
+               u.full_name AS homeroom_teacher_name
+        FROM classrooms c
+        JOIN academic_years y ON y.id = c.academic_year_id
+        LEFT JOIN teachers t  ON t.id = c.homeroom_teacher_id
+        LEFT JOIN users u     ON u.id = t.user_id
+        WHERE c.academic_year_id    = :f.academicYearId?
+          AND c.grade_level         = :f.gradeLevel?
+          AND c.homeroom_teacher_id = :f.homeroomTeacherId?
+        ORDER BY c.name
+    } map {
+        studentCount        = student_count;
+        academicYearName    = academic_year_name;
+        homeroomTeacherName = homeroom_teacher_name;
+    }
+
+    // Sig'imni tekshirish paytida parallel yozuvlar o'rinni "ikki marta" egallamasligi uchun qatorni qulflaydi
+    Classroom lock(Long id) sql {
+        SELECT * FROM classrooms WHERE id = :id FOR UPDATE
+    }
+
+    Boolean existsByIdAndHomeroomTeacherId(Long id, Long homeroomTeacherId);
+}

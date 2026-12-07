@@ -1,0 +1,5 @@
+// `user` feature'ining error'lari
+
+error CannotBlockSelf          = 409 "O'zingizni bloklay olmaysiz";
+error EmailTaken(String email) = 409 "Bu email band: {email}";
+error UserNotFound(Long id)    = 404 "Foydalanuvchi topilmadi: {id}";

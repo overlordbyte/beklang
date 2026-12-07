@@ -1,0 +1,8 @@
+// `student` feature'ining error'lari
+
+error StudentNotActive(Long id, StudentStatus status) = 409 "O'quvchi faol emas ({status})";
+error StudentNotFound(Long id)                        = 404 "O'quvchi topilmadi: {id}";
+error StudentNotInClassroom(Long studentId)           = 422 "O'quvchi {studentId} bu sinfda o'qimaydi";
+error StudentNumberTaken(String studentNumber)        = 409 "Bu o'quvchi raqami band: {studentNumber}";
+error StudentWithoutClassroom                         = 409 "O'quvchi hech qaysi sinfga biriktirilmagan";
+error UserAlreadyStudent(Long userId)                 = 409 "Bu foydalanuvchi boshqa o'quvchiga bog'langan: {userId}";

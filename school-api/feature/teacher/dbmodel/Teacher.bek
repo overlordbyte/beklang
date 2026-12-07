@@ -1,0 +1,22 @@
+import user.User;
+
+// O'qituvchi profili. Tizimga kirish uchun TEACHER rolidagi User bilan bog'langan.
+@DbModel(notFound = TeacherNotFound)
+data Teacher {
+    Long id;
+
+    Long userId;
+
+    @Optional
+    String specialization;
+
+    Date hiredOn;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+
+    @One(by = userId)
+    User account;
+}

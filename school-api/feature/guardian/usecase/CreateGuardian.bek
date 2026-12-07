@@ -1,0 +1,16 @@
+import core.UserRole;
+import user.UserRepository;
+
+@UseCase
+unit CreateGuardian {
+    @Inject GuardianRepository guardians;
+    @Inject UserRepository users;
+
+    @Transactional
+    GuardianResponse run(CreateGuardianRequest request) {
+        if (request.userId != null) {
+            users.requireRole(request.userId, UserRole.PARENT);
+        }
+        return guardians.insert(request as new Guardian { }) as GuardianResponse;
+    }
+}

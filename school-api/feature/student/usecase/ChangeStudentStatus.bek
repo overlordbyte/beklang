@@ -1,0 +1,13 @@
+@UseCase
+unit ChangeStudentStatus {
+    @Inject StudentRepository students;
+
+    @Transactional
+    void run(Long id, ChangeStudentStatusRequest request) {
+        if (students.setStatus(id, request.status) == 0) {
+            throw StudentNotFound(id);
+        }
+        String reason = request.reason or "-";
+        log.info("o'quvchi {id} holati: {request.status}. Sabab: {reason}");
+    }
+}

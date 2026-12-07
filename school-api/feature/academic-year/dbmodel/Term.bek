@@ -1,0 +1,11 @@
+// Chorak (yoki semestr). Yil ichida raqami takrorlanmaydi.
+@DbModel(notFound = TermNotFound)
+data Term {
+    Long id;
+
+    Long academicYearId;
+    Integer number;
+    String name;
+    Date startsOn;
+    Date endsOn;
+}

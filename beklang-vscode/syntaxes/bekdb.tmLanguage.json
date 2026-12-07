@@ -1,0 +1,226 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "BekLang DB",
+  "scopeName": "source.bekdb",
+  "fileTypes": [
+    "bekdb"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#table"
+    },
+    {
+      "include": "#body"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.double-dash.bekdb",
+      "begin": "--",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.bekdb"
+        }
+      },
+      "end": "$"
+    },
+    "table": {
+      "match": "\\b(table)\\s+([a-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.table.bekdb"
+        },
+        "2": {
+          "name": "entity.name.type.table.bekdb"
+        }
+      }
+    },
+    "body": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#enum"
+        },
+        {
+          "include": "#constraint-error"
+        },
+        {
+          "include": "#on-delete"
+        },
+        {
+          "include": "#references"
+        },
+        {
+          "include": "#table-constraint"
+        },
+        {
+          "include": "#column"
+        },
+        {
+          "include": "#constraint-keywords"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#functions"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#identifier"
+        }
+      ]
+    },
+    "column": {
+      "match": "^\\s*(?!(?:primary|unique|index|check|foreign)\\b)([a-z_]\\w*)(?=\\s+[a-z])",
+      "captures": {
+        "1": {
+          "name": "variable.other.member.column.bekdb"
+        }
+      }
+    },
+    "table-constraint": {
+      "match": "^\\s*(primary\\s+key|unique\\s+index|unique|index|check|foreign\\s+key)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.constraint.table.bekdb"
+        }
+      }
+    },
+    "enum": {
+      "match": "\\b(enum)\\s*(\\()\\s*([A-Z]\\w*)\\s*(\\))",
+      "captures": {
+        "1": {
+          "name": "support.type.enum.bekdb"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.bekdb"
+        },
+        "3": {
+          "name": "entity.name.type.enum.bekdb"
+        },
+        "4": {
+          "name": "punctuation.section.parens.end.bekdb"
+        }
+      }
+    },
+    "references": {
+      "match": "\\b(references)\\s+(?:([a-z_]\\w*)(\\.))?([a-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.references.bekdb"
+        },
+        "2": {
+          "name": "entity.name.namespace.schema.bekdb"
+        },
+        "3": {
+          "name": "punctuation.accessor.bekdb"
+        },
+        "4": {
+          "name": "entity.name.type.table.bekdb"
+        }
+      }
+    },
+    "constraint-keywords": {
+      "name": "keyword.other.constraint.bekdb",
+      "match": "\\b(primary|key|not|null|unique|default|check|index|where|on|is|in|and|or|between|collate|generated|always|as|stored|true|false)\\b"
+    },
+    "types": {
+      "name": "support.type.sql.bekdb",
+      "match": "\\b(bigserial|serial|smallserial|bigint|integer|int|int2|int4|int8|smallint|numeric|decimal|real|double\\s+precision|float4|float8|boolean|bool|text|varchar|character\\s+varying|char|uuid|date|time|timestamptz|timestamp|with|without|zone|interval|jsonb|json|bytea|inet|cidr)\\b"
+    },
+    "functions": {
+      "match": "\\b([a-z_]\\w*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "support.function.sql.bekdb"
+        }
+      }
+    },
+    "constants": {
+      "name": "constant.language.bekdb",
+      "match": "\\b(TRUE|FALSE|NULL)\\b"
+    },
+    "string": {
+      "name": "string.quoted.single.bekdb",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.bekdb",
+          "match": "''"
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.bekdb",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.bekdb",
+      "match": "<>|<=|>=|=|<|>|\\+|-|\\*|/"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.bekdb",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.bekdb",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.block.bekdb",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.parens.bekdb",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.accessor.bekdb",
+          "match": "\\."
+        }
+      ]
+    },
+    "identifier": {
+      "name": "variable.other.bekdb",
+      "match": "\\b[a-z_]\\w*\\b"
+    },
+    "constraint-error": {
+      "match": "(->)\\s*([A-Z]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.arrow.bekdb"
+        },
+        "2": {
+          "name": "entity.name.type.class.error.bekdb"
+        }
+      }
+    },
+    "on-delete": {
+      "name": "keyword.other.constraint.bekdb",
+      "match": "\\b(on\\s+delete|restrict|cascade|set\\s+null|no\\s+action)\\b"
+    }
+  }
+}

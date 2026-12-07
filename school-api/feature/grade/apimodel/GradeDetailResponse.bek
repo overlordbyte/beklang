@@ -1,0 +1,4 @@
+@ApiModel
+data GradeDetailResponse from GradeRow {
+    omit updatedAt;
+}

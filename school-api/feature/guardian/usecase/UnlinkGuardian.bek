@@ -1,0 +1,11 @@
+@UseCase
+unit UnlinkGuardian {
+    @Inject GuardianRepository guardians;
+
+    @Transactional
+    void run(Long studentId, Long guardianId) {
+        if (guardians.unlink(studentId, guardianId) == 0) {
+            throw GuardianLinkNotFound(studentId, guardianId);
+        }
+    }
+}

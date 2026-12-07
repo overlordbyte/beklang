@@ -1,0 +1,79 @@
+@Mapper(Grade)
+@Crud(only = [insert, update, get, deleteById])
+unit GradeMapper {
+
+    map public.grades {
+        id        = id;
+        studentId = student_id;
+        subjectId = subject_id;
+        termId    = term_id;
+        teacherId = teacher_id;
+        value     = value;
+        type      = type;
+        gradedOn  = graded_on;
+        comment   = comment;
+        createdAt = created_at;
+        updatedAt = updated_at;
+    }
+
+    @Sort(allow = [gradedOn, value], default = "-gradedOn")
+    Page<GradeRow> search(Long studentId, GradeFilterRequest f, PageRequest page) sql {
+        SELECT g.*,
+               s.name      AS subject_name,
+               u.full_name AS teacher_name
+        FROM grades g
+        JOIN subjects s ON s.id = g.subject_id
+        JOIN teachers t ON t.id = g.teacher_id
+        JOIN users u    ON u.id = t.user_id
+        WHERE g.student_id = :studentId
+          AND g.term_id    = :f.termId?
+          AND g.subject_id = :f.subjectId?
+          AND g.type       = :f.type?
+        ORDER BY g.created_at DESC
+    } map {
+        subjectName = subject_name;
+        teacherName = teacher_name;
+    }
+
+    // Vaznli o'rtacha: EXAM va FINAL — 2, qolganlari — 1
+    List<SubjectAverage> averages(Long studentId, Long termId) sql {
+        SELECT g.subject_id,
+               s.name AS subject_name,
+               round(sum(g.value * CASE WHEN g.type IN ('EXAM', 'FINAL') THEN 2 ELSE 1 END)::numeric
+                     / sum(CASE WHEN g.type IN ('EXAM', 'FINAL') THEN 2 ELSE 1 END), 2) AS average,
+               count(*)::int AS grade_count
+        FROM grades g
+        JOIN subjects s ON s.id = g.subject_id
+        WHERE g.student_id = :studentId
+          AND g.term_id    = :termId
+        GROUP BY g.subject_id, s.name
+        ORDER BY s.name
+    } map {
+        subjectId   = subject_id;
+        subjectName = subject_name;
+        average     = average;
+        gradeCount  = grade_count;
+    }
+
+    List<StudentRank> ranking(Long classroomId, Long termId) sql {
+        SELECT rank() OVER (ORDER BY avg(g.value) DESC)::int AS rank,
+               st.id                                       AS student_id,
+               st.last_name || ' ' || st.first_name        AS student_name,
+               round(avg(g.value)::numeric, 2)             AS average,
+               count(g.id)::int                            AS grade_count
+        FROM students st
+        JOIN grades g ON g.student_id = st.id AND g.term_id = :termId
+        WHERE st.classroom_id = :classroomId
+          AND st.status = 'ACTIVE'
+        GROUP BY st.id, st.last_name, st.first_name
+        ORDER BY rank, student_name
+    } map {
+        rank        = rank;
+        studentId   = student_id;
+        studentName = student_name;
+        average     = average;
+        gradeCount  = grade_count;
+    }
+
+    Boolean existsBySubjectId(Long subjectId);
+}

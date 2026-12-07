@@ -1,0 +1,42 @@
+import core.AdminOnly;
+import core.StaffOnly;
+
+@Controller("/students")
+unit StudentController {
+
+    /// O'quvchilar ro'yxati
+    @Get
+    @StaffOnly
+    list -> ListStudents;
+
+    /// Ota-onaning farzandlari
+    @Get("/my-children")
+    @Roles(PARENT)
+    myChildren -> ListMyChildren;
+
+    /// Bitta o'quvchi (ota-ona faqat o'z farzandini, o'qituvchi faqat o'z sinflaridagini ko'radi)
+    @Get("/{id}")
+    @Authenticated
+    get -> GetStudent;
+
+    /// O'quvchini qabul qilish
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateStudent;
+
+    /// Shaxsiy ma'lumotlarni o'zgartirish
+    @Patch("/{id}")
+    @AdminOnly
+    update -> UpdateStudent;
+
+    /// Boshqa sinfga o'tkazish
+    @Put("/{id}/classroom")
+    @AdminOnly
+    transfer -> TransferStudent;
+
+    /// Holatini o'zgartirish: bitirdi, ketdi, chetlashtirildi
+    @Put("/{id}/status")
+    @AdminOnly
+    setStatus -> ChangeStudentStatus;
+}

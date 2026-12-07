@@ -1,0 +1,8 @@
+@UseCase
+unit ListSchedule {
+    @Inject LessonRepository lessons;
+
+    List<LessonResponse> run(ScheduleFilterRequest filter) {
+        return lessons.list(filter) as List<LessonResponse>;
+    }
+}

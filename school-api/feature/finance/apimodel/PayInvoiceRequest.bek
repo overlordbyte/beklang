@@ -1,0 +1,14 @@
+import core.Money;
+
+@ApiModel
+data PayInvoiceRequest {
+    @Money
+    Decimal amount;
+
+    PaymentMethod method;
+
+    @Optional @Trim @Length(max = 64)
+    String reference;
+
+    rule positiveAmount: amount > 0;
+}

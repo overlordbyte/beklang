@@ -1,0 +1,4 @@
+@ApiModel
+data InvoiceResponse from InvoiceRow {
+    omit version, updatedAt;
+}

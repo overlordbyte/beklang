@@ -1,0 +1,33 @@
+@Mapper(AcademicYear)
+@Crud(only = [insert, get])
+unit AcademicYearMapper {
+
+    map public.academic_years {
+        id        = id;
+        name      = name;
+        startsOn  = starts_on;
+        endsOn    = ends_on;
+        isCurrent = is_current;
+        createdAt = created_at;
+    }
+
+    List<AcademicYear> listAll() sql {
+        SELECT * FROM academic_years ORDER BY starts_on DESC
+    }
+
+    @Optional
+    AcademicYear findByIsCurrent(Boolean isCurrent);
+
+    @With(terms)
+    AcademicYear getFull(Long id) sql {
+        SELECT * FROM academic_years WHERE id = :id
+    }
+
+    Integer clearCurrent() sql {
+        UPDATE academic_years SET is_current = false WHERE is_current = true
+    }
+
+    Integer markCurrent(Long id) sql {
+        UPDATE academic_years SET is_current = true WHERE id = :id
+    }
+}

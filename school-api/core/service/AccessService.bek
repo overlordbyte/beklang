@@ -1,0 +1,52 @@
+import classroom.ClassroomRepository;
+import guardian.GuardianRepository;
+import schedule.LessonRepository;
+import student.Student;
+import student.StudentRepository;
+
+// Yozuv darajasidagi ruxsatlar: "aynan shu o'quvchini yoki sinfni ko'ra oladimi?"
+// Yo'lga kirish huquqini @Roles hal qiladi, bu yerda esa egalik qoidalari.
+@Service
+unit AccessService {
+    @Inject StudentRepository students;
+    @Inject GuardianRepository guardians;
+    @Inject LessonRepository lessons;
+    @Inject ClassroomRepository classrooms;
+
+    /// O'quvchining ma'lumotlarini (baho, davomat, hisob) ko'rish huquqi
+    void requireStudentAccess(AuthUser me, Long studentId) {
+        Student student = students.get(studentId);
+        if (!canSeeStudent(me, student)) {
+            throw Forbidden;
+        }
+    }
+
+    /// Sinf ma'lumotlarini (jurnal, reyting) ko'rish huquqi
+    void requireClassroomAccess(AuthUser me, Long classroomId) {
+        Boolean allowed = me.role == ADMIN
+            || (me.teacherId != null && teachesOrLeads(me.teacherId, classroomId));
+        if (!allowed) {
+            throw Forbidden;
+        }
+    }
+
+    /// Joriy foydalanuvchi o'qituvchi bo'lishi shart; uning teacherId'si qaytadi
+    Long requireTeacher(AuthUser me) {
+        return me.teacherId or throw Forbidden;
+    }
+
+    private Boolean canSeeStudent(AuthUser me, Student student) {
+        return match {
+            me.role == ADMIN || me.role == ACCOUNTANT -> true;
+            me.studentId != null  -> me.studentId == student.id;
+            me.guardianId != null -> guardians.isGuardianOf(me.guardianId, student.id);
+            me.teacherId != null && student.classroomId != null -> teachesOrLeads(me.teacherId, student.classroomId);
+            else -> false;
+        };
+    }
+
+    private Boolean teachesOrLeads(Long teacherId, Long classroomId) {
+        return lessons.teachesClassroom(teacherId, classroomId)
+            || classrooms.isHomeroomOf(classroomId, teacherId);
+    }
+}

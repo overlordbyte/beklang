@@ -1,0 +1,14 @@
+import core.AccessService;
+import core.AuthUser;
+
+@UseCase
+unit ListStudentGrades {
+    @Inject GradeRepository grades;
+    @Inject AccessService access;
+
+    Page<GradeDetailResponse> run(Long studentId, GradeFilterRequest filter,
+                                  PageRequest page, AuthUser me) {
+        access.requireStudentAccess(me, studentId);
+        return grades.search(studentId, filter, page) as Page<GradeDetailResponse>;
+    }
+}

@@ -1,0 +1,6 @@
+@Repository
+unit AttendanceRepository {
+    @Inject
+    @Expose(upsert, sheet, records, summary)
+    AttendanceMapper mapper;
+}

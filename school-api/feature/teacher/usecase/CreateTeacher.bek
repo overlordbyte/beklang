@@ -1,0 +1,15 @@
+import user.UserRepository;
+
+@UseCase
+unit CreateTeacher {
+    @Inject TeacherRepository teachers;
+    @Inject UserRepository users;
+
+    @Transactional
+    TeacherResponse run(CreateTeacherRequest request) {
+        users.requireRole(request.userId, TEACHER);
+
+        Teacher saved = teachers.insert(request as new Teacher { });
+        return teachers.get(saved.id) as TeacherResponse;
+    }
+}

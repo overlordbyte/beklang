@@ -1,0 +1,4 @@
+// `schedule` feature'ining error'lari
+
+error LessonNotFound(Long id)                            = 404 "Dars topilmadi: {id}";
+error ScheduleConflict(ConflictKind kind, Long lessonId) = 409 "Vaqt to'qnashuvi ({kind}): {lessonId}-dars bilan ustma-ust tushadi";

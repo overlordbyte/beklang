@@ -1,0 +1,13 @@
+-- Tizimga kira oladigan har bir odam
+table users {
+    id             bigserial        primary key;
+    full_name      text             not null;
+    email          text             not null unique -> EmailTaken;
+    password       text             not null;
+    phone          text;
+    role           enum(UserRole)   not null;
+    status         enum(UserStatus) not null default 'ACTIVE';
+    last_login_at  timestamptz;
+    created_at     timestamptz      not null default now();
+    updated_at     timestamptz      not null default now();
+}

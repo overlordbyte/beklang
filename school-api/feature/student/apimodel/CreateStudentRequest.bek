@@ -1,0 +1,33 @@
+import core.Gender;
+import core.PersonName;
+
+@ApiModel
+data CreateStudentRequest {
+    @Trim @Upper @Pattern("^[A-Z0-9-]{4,20}$")
+    String studentNumber;
+
+    @PersonName
+    String firstName;
+
+    @PersonName
+    String lastName;
+
+    @Optional @PersonName
+    String middleName;
+
+    @Past
+    Date birthDate;
+
+    Gender gender;
+
+    @Optional
+    Long classroomId;
+
+    @Optional
+    Long userId;
+
+    Date enrolledOn;
+
+    @Optional @Trim @Length(max = 255)
+    String address;
+}

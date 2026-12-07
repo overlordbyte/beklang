@@ -1,0 +1,11 @@
+table terms {
+    id                bigserial  primary key;
+    academic_year_id  bigint     not null references public.academic_years (id);
+    number            integer    not null check (number between 1 and 4);
+    name              text       not null;
+    starts_on         date       not null;
+    ends_on           date       not null;
+
+    unique (academic_year_id, number) -> TermExists;
+    check (ends_on > starts_on);
+}

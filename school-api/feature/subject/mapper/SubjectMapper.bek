@@ -1,0 +1,16 @@
+@Mapper(Subject)
+@Crud(only = [insert, update, get, require, deleteById])
+unit SubjectMapper {
+
+    map public.subjects {
+        id          = id;
+        code        = code;
+        name        = name;
+        description = description;
+        createdAt   = created_at;
+    }
+
+    List<Subject> listAll() sql {
+        SELECT * FROM subjects ORDER BY name
+    }
+}

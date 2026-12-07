@@ -1,0 +1,1 @@
+enum StudentStatus { ACTIVE, GRADUATED, TRANSFERRED, EXPELLED }

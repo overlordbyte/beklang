@@ -1,0 +1,12 @@
+table academic_years {
+    id          bigserial    primary key;
+    name        text         not null unique -> AcademicYearExists;
+    starts_on   date         not null;
+    ends_on     date         not null;
+    is_current  boolean      not null default false;
+    created_at  timestamptz  not null default now();
+
+    check (ends_on > starts_on);
+    -- Joriy yil bittadan ko'p bo'lmasin
+    unique index (is_current) where is_current;
+}

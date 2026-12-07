@@ -1,0 +1,5 @@
+@ApiModel
+@Partial
+data UpdateClassroomRequest from CreateClassroomRequest {
+    omit academicYearId;
+}

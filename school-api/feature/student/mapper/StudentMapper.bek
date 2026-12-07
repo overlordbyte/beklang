@@ -1,0 +1,75 @@
+@Mapper(Student)
+@Crud(only = [insert, update, get, require, findByUserId])
+unit StudentMapper {
+
+    map public.students {
+        id            = id;
+        userId        = user_id;
+        studentNumber = student_number;
+        firstName     = first_name;
+        lastName      = last_name;
+        middleName    = middle_name;
+        birthDate     = birth_date;
+        gender        = gender;
+        classroomId   = classroom_id;
+        status        = status;
+        enrolledOn    = enrolled_on;
+        address       = address;
+        createdAt     = created_at;
+        updatedAt     = updated_at;
+    }
+
+    StudentRow row(Long id) sql {
+        SELECT s.*, c.name AS classroom_name
+        FROM students s
+        LEFT JOIN classrooms c ON c.id = s.classroom_id
+        WHERE s.id = :id
+    } map {
+        classroomName = classroom_name;
+    }
+
+    @Sort(allow = [lastName, firstName, studentNumber, enrolledOn], default = "lastName")
+    Page<StudentRow> search(StudentFilterRequest f, PageRequest page) sql {
+        SELECT s.*, c.name AS classroom_name
+        FROM students s
+        LEFT JOIN classrooms c ON c.id = s.classroom_id
+        WHERE (s.first_name ILIKE %:f.search?%
+               OR s.last_name ILIKE %:f.search?%
+               OR s.student_number ILIKE :f.search?%)
+          AND s.classroom_id = :f.classroomId?
+          AND s.status       = :f.status?
+          AND s.gender       = :f.gender?
+        ORDER BY s.first_name
+    } map {
+        classroomName = classroom_name;
+    }
+
+    List<StudentRow> rowsOfGuardian(Long guardianId) sql {
+        SELECT s.*, c.name AS classroom_name
+        FROM students s
+        JOIN student_guardians sg ON sg.student_id = s.id
+        LEFT JOIN classrooms c    ON c.id = s.classroom_id
+        WHERE sg.guardian_id = :guardianId
+        ORDER BY s.last_name, s.first_name
+    } map {
+        classroomName = classroom_name;
+    }
+
+    Long countByClassroomIdAndStatus(Long classroomId, StudentStatus status);
+
+    List<Student> findAllByClassroomIdAndStatus(Long classroomId, StudentStatus status);
+
+    List<Long> classroomIdsOf(List<Long> studentIds) sql {
+        SELECT DISTINCT classroom_id
+        FROM students
+        WHERE id IN (:studentIds) AND classroom_id IS NOT NULL
+    }
+
+    Integer moveToClassroom(Long id, Long classroomId) sql {
+        UPDATE students SET classroom_id = :classroomId, updated_at = now() WHERE id = :id
+    }
+
+    Integer setStatus(Long id, StudentStatus status) sql {
+        UPDATE students SET status = :status, updated_at = now() WHERE id = :id
+    }
+}

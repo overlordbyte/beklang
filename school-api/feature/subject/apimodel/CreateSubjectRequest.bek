@@ -1,0 +1,11 @@
+@ApiModel
+data CreateSubjectRequest {
+    @Trim @Upper @Pattern("^[A-Z0-9_]{2,16}$")
+    String code;
+
+    @Trim @Length(min = 2, max = 80)
+    String name;
+
+    @Optional @Trim @Length(max = 500)
+    String description;
+}

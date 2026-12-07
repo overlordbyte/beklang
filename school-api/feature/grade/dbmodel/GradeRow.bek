@@ -1,0 +1,5 @@
+@DbModel
+data GradeRow from Grade {
+    String subjectName;
+    String teacherName;
+}

@@ -1,0 +1,22 @@
+// Sinf: "7-A". Nomi o'quv yili ichida takrorlanmaydi.
+@DbModel(notFound = ClassroomNotFound)
+data Classroom {
+    Long id;
+
+    Long academicYearId;
+    String name;
+    Integer gradeLevel;
+
+    @Optional
+    Long homeroomTeacherId;
+
+    @Optional
+    String room;
+
+    Integer capacity = 30;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+}

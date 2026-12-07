@@ -1,0 +1,15 @@
+@DbModel
+data Payment {
+    Long id;
+
+    Long invoiceId;
+    Decimal amount;
+    PaymentMethod method;
+
+    @Optional
+    String reference;       // chek yoki tranzaksiya raqami
+
+    Long receivedBy;      // users.id
+
+    DateTime paidAt;
+}

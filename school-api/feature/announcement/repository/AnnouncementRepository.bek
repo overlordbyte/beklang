@@ -1,0 +1,6 @@
+@Repository
+unit AnnouncementRepository {
+    @Inject
+    @Expose(insert, deleteById, get, feed)
+    AnnouncementMapper mapper;
+}

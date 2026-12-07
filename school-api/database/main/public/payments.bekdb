@@ -1,0 +1,9 @@
+table payments {
+    id           bigserial            primary key;
+    invoice_id   bigint               not null references public.invoices (id);
+    amount       numeric(14,2)        not null check (amount > 0);
+    method       enum(PaymentMethod)  not null;
+    reference    text;
+    received_by  bigint               not null references public.users (id);
+    paid_at      timestamptz          not null default now();
+}

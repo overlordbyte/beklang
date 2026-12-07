@@ -1,0 +1,4 @@
+@ApiModel
+data SetUserStatusRequest {
+    UserStatus status;
+}

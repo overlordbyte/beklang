@@ -1,0 +1,50 @@
+import core.AuthUser;
+import core.UserRole;
+
+@Test(PayInvoice)
+unit PayInvoiceTest {
+    @Mock InvoiceRepository invoices;
+
+    @Case("qoldiqdan ortiq to'lov qabul qilinmaydi")
+    void overpayment() {
+        given invoices.lock(10) returns invoice(amount = 500000, paidAmount = 400000);
+
+        expect run(10, PayInvoiceRequest { amount = 150000, method = PaymentMethod.CASH }, cashier())
+            throws Overpayment(10, 100000);
+        verify invoices.insertPayment never;
+    }
+
+    @Case("qoldiq to'liq yopilsa holat PAID bo'ladi")
+    void fullPayment() {
+        Invoice open = invoice(amount = 500000, paidAmount = 400000);
+        given invoices.lock(10) returns open;
+        given invoices.get(10) returns open with { paidAmount = 500000, status = InvoiceStatus.PAID, payments = [] };
+
+        InvoiceDetailResponse result =
+            run(10, PayInvoiceRequest { amount = 100000, method = PaymentMethod.CARD }, cashier());
+
+        expect result.status == InvoiceStatus.PAID;
+        verify invoices.update once;
+    }
+
+    @Case("bekor qilingan hisobga to'lov yo'q")
+    void cancelled() {
+        given invoices.lock(10) returns invoice(amount = 500000, paidAmount = 0) with { status = InvoiceStatus.CANCELLED };
+
+        expect run(10, PayInvoiceRequest { amount = 1000, method = PaymentMethod.CASH }, cashier())
+            throws InvoiceNotPayable;
+    }
+
+    private AuthUser cashier() {
+        return AuthUser { id = 3, role = UserRole.ACCOUNTANT };
+    }
+
+    private Invoice invoice(Decimal amount, Decimal paidAmount) {
+        return Invoice {
+            id = 10, studentId = 1, academicYearId = 1, title = "Dekabr",
+            amount, paidAmount, dueOn = time.today().plusDays(10),
+            status = InvoiceStatus.PARTIAL, version = 1,
+            createdAt = time.now(), updatedAt = time.now(),
+        };
+    }
+}

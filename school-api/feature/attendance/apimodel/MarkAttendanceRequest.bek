@@ -1,0 +1,7 @@
+@ApiModel
+data MarkAttendanceRequest {
+    Date lessonDate;
+
+    @Size(min = 1, max = 60)
+    List<AttendanceMarkRequest> marks;
+}

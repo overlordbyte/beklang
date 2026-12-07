@@ -1,0 +1,27 @@
+import core.AuthUser;
+import academic-year.AcademicYearRepository;
+import academic-year.Term;
+import student.StudentRepository;
+import student.StudentWithoutClassroom;
+
+// O'qituvchiga o'z darslari, o'quvchiga o'z sinfining jadvali
+@UseCase
+unit GetMySchedule {
+    @Inject LessonRepository lessons;
+    @Inject StudentRepository students;
+    @Inject AcademicYearRepository years;
+
+    List<LessonResponse> run(AuthUser me) {
+        Term term = years.currentTerm();
+
+        if (me.teacherId != null) {
+            return lessons.list(ScheduleFilterRequest { termId = term.id, teacherId = me.teacherId })
+                as List<LessonResponse>;
+        }
+
+        Long studentId = me.studentId or throw Forbidden;
+        Long classroomId = students.get(studentId).classroomId or throw StudentWithoutClassroom;
+        return lessons.list(ScheduleFilterRequest { termId = term.id, classroomId })
+            as List<LessonResponse>;
+    }
+}

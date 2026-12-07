@@ -1,0 +1,9 @@
+// So'rov modeli: sinf + o'quvchilar soni + sinf rahbari ismi
+@DbModel
+data ClassroomSummary from Classroom {
+    Integer studentCount;
+    String academicYearName;
+
+    @Optional
+    String homeroomTeacherName;   // LEFT JOIN'dan keladi
+}

@@ -1,0 +1,3 @@
+@ApiModel
+@Partial
+data UpdateSubjectRequest from CreateSubjectRequest { }

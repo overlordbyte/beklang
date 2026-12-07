@@ -1,0 +1,15 @@
+import core.AdminOnly;
+
+@Controller("/students/{studentId}/guardians")
+@AdminOnly
+unit StudentGuardianController {
+
+    /// O'quvchiga vasiy biriktirish
+    @Post
+    @Status(201)
+    link -> LinkGuardian;
+
+    /// Bog'lanishni olib tashlash
+    @Delete("/{guardianId}")
+    unlink -> UnlinkGuardian;
+}

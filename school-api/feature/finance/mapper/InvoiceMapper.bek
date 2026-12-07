@@ -1,0 +1,71 @@
+@Mapper(Invoice)
+@Crud(only = [insert, insertAll, update])
+unit InvoiceMapper {
+
+    map public.invoices {
+        id             = id;
+        studentId      = student_id;
+        academicYearId = academic_year_id;
+        title          = title;
+        amount         = amount;
+        paidAmount     = paid_amount;
+        dueOn          = due_on;
+        status         = status;
+        version        = version;
+        createdAt      = created_at;
+        updatedAt      = updated_at;
+    }
+
+    /// Hisob va uning to'lovlari
+    @With(payments)
+    Invoice get(Long id) sql {
+        SELECT * FROM invoices WHERE id = :id
+    }
+
+    // To'lov paytida ikki kassir bir hisobni bir vaqtda yopib qo'ymasligi uchun qatorni qulflaydi
+    Invoice lock(Long id) sql {
+        SELECT * FROM invoices WHERE id = :id FOR UPDATE
+    }
+
+    @Sort(allow = [dueOn, amount, createdAt], default = "dueOn")
+    Page<InvoiceRow> search(InvoiceFilterRequest f, PageRequest page) sql {
+        SELECT i.*,
+               i.amount - i.paid_amount              AS remaining,
+               s.last_name || ' ' || s.first_name    AS student_name,
+               c.name                                AS classroom_name
+        FROM invoices i
+        JOIN students s        ON s.id = i.student_id
+        LEFT JOIN classrooms c ON c.id = s.classroom_id
+        WHERE i.student_id   = :f.studentId?
+          AND s.classroom_id = :f.classroomId?
+          AND i.status       = :f.status?
+          AND i.due_on      >= :f.dueFrom?
+          AND i.due_on      <= :f.dueTo?
+    } map {
+        remaining     = remaining;
+        studentName   = student_name;
+        classroomName = classroom_name;
+    }
+
+    Integer markOverdue(Date today) sql {
+        UPDATE invoices
+        SET status = 'OVERDUE', updated_at = now(), version = version + 1
+        WHERE status IN ('UNPAID', 'PARTIAL')
+          AND due_on < :today
+    }
+
+    FinanceSummary summary(Long academicYearId) sql {
+        SELECT coalesce(sum(amount) FILTER (WHERE status <> 'CANCELLED'), 0)          AS billed,
+               coalesce(sum(paid_amount), 0)                                          AS collected,
+               coalesce(sum(amount - paid_amount)
+                        FILTER (WHERE status IN ('UNPAID', 'PARTIAL', 'OVERDUE')), 0) AS outstanding,
+               count(*) FILTER (WHERE status = 'OVERDUE')::int                        AS overdue_count
+        FROM invoices
+        WHERE academic_year_id = :academicYearId
+    } map {
+        billed       = billed;
+        collected    = collected;
+        outstanding  = outstanding;
+        overdueCount = overdue_count;
+    }
+}

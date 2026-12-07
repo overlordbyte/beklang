@@ -1,0 +1,35 @@
+import core.AccessService;
+import core.AuthUser;
+import schedule.LessonRepository;
+import student.StudentRepository;
+
+// Har kim o'ziga tegishli e'lonlarni ko'radi: rolga va sinfga qarab
+@UseCase
+unit GetAnnouncementFeed {
+    @Inject AnnouncementRepository announcements;
+    @Inject LessonRepository lessons;
+    @Inject StudentRepository students;
+    @Inject AccessService access;
+
+    Page<AnnouncementFeedResponse> run(PageRequest page, AuthUser me) {
+        List<Audience> audiences = match (me.role) {
+            ADMIN      -> [EVERYONE, STAFF, STUDENTS, PARENTS, CLASSROOM];
+            ACCOUNTANT -> [EVERYONE, STAFF];
+            TEACHER    -> [EVERYONE, STAFF];
+            STUDENT    -> [EVERYONE, STUDENTS];
+            PARENT     -> [EVERYONE, PARENTS];
+        };
+        return announcements.feed(audiences, classroomsOf(me), page) as Page<AnnouncementFeedResponse>;
+    }
+
+    // Foydalanuvchiga tegishli sinflar: o'qituvchi dars beradigan, o'quvchi o'qiydigan, ota-onaning farzandlari o'qiydigan
+    private List<Long> classroomsOf(AuthUser me) {
+        return match (me.role) {
+            TEACHER -> lessons.classroomIdsOfTeacher(access.requireTeacher(me));
+            STUDENT -> students.classroomIdsOf([me.studentId or throw Forbidden]);
+            PARENT  -> students.classroomIdsOf(
+                           students.rowsOfGuardian(me.guardianId or throw Forbidden).map(s -> s.id));
+            else    -> [];
+        };
+    }
+}

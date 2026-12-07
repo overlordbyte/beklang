@@ -1,0 +1,22 @@
+import academic-year.AcademicYearRepository;
+import student.Student;
+import student.StudentNotActive;
+import student.StudentRepository;
+
+@UseCase
+unit IssueInvoice {
+    @Inject InvoiceRepository invoices;
+    @Inject StudentRepository students;
+    @Inject AcademicYearRepository years;
+
+    @Transactional
+    InvoiceDetailResponse run(CreateInvoiceRequest request) {
+        Student student = students.get(request.studentId);
+        if (student.status != ACTIVE) {
+            throw StudentNotActive(student.id, student.status);
+        }
+
+        Invoice saved = invoices.insert(request as new Invoice { academicYearId = years.current().id });
+        return invoices.get(saved.id) as InvoiceDetailResponse;
+    }
+}

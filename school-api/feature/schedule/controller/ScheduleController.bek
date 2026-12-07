@@ -1,0 +1,32 @@
+import core.AdminOnly;
+import core.StaffOnly;
+
+@Controller("/schedule")
+unit ScheduleController {
+
+    /// Dars jadvali: sinf, o'qituvchi yoki kun bo'yicha
+    @Get
+    @StaffOnly
+    list -> ListSchedule;
+
+    /// Mening jadvalim (o'qituvchi yoki o'quvchi)
+    @Get("/me")
+    @Roles(TEACHER, STUDENT)
+    mine -> GetMySchedule;
+
+    /// Jadvalga dars qo'shish
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateLesson;
+
+    /// Darsni o'zgartirish
+    @Patch("/{id}")
+    @AdminOnly
+    update -> UpdateLesson;
+
+    /// Darsni jadvaldan olib tashlash
+    @Delete("/{id}")
+    @AdminOnly
+    delete -> DeleteLesson;
+}

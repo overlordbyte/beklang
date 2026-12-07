@@ -1,0 +1,30 @@
+import academic-year.AcademicYearRepository;
+import academic-year.Term;
+import classroom.ClassroomRepository;
+import subject.SubjectRepository;
+import teacher.TeacherRepository;
+
+@UseCase
+unit CreateLesson {
+    @Inject LessonRepository lessons;
+    @Inject AcademicYearRepository years;
+    @Inject ClassroomRepository classrooms;
+    @Inject SubjectRepository subjects;
+    @Inject TeacherRepository teachers;
+    @Inject ScheduleService schedule;
+
+    @Transactional
+    LessonResponse run(CreateLessonRequest request) {
+        Term term = years.resolveTerm(request.termId);
+        classrooms.require(request.classroomId);
+        subjects.require(request.subjectId);
+        teachers.require(request.teacherId);
+
+        Lesson saved = lessons.insert(request as new Lesson { termId = term.id });
+
+        // Tekshiruv yozuvdan keyin: o'zini istisno qilib qidiradi, tranzaksiya ichida poyga holati yopiladi
+        schedule.requireFree(saved, saved.id);
+
+        return lessons.row(saved.id) as LessonResponse;
+    }
+}

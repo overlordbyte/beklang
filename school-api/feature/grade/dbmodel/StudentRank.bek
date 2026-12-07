@@ -1,0 +1,8 @@
+@DbModel
+data StudentRank {
+    Integer rank;
+    Long studentId;
+    String studentName;
+    Decimal average;
+    Integer gradeCount;
+}

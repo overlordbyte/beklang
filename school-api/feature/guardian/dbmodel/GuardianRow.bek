@@ -1,0 +1,6 @@
+// So'rov modeli: vasiy + bog'lanish turi
+@DbModel
+data GuardianRow from Guardian {
+    GuardianRelation relation;
+    Boolean isPrimary;
+}

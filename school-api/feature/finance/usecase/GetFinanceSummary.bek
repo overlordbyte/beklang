@@ -1,0 +1,14 @@
+import academic-year.AcademicYear;
+import academic-year.AcademicYearRepository;
+
+@UseCase
+unit GetFinanceSummary {
+    @Inject InvoiceRepository invoices;
+    @Inject AcademicYearRepository years;
+
+    @Transactional(readOnly = true)
+    FinanceSummaryResponse run(@Optional Long academicYearId) {
+        AcademicYear year = years.resolve(academicYearId);
+        return invoices.summary(year.id) as FinanceSummaryResponse { academicYearName = year.name };
+    }
+}

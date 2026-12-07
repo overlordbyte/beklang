@@ -1,0 +1,10 @@
+@UseCase
+unit CreateAcademicYear {
+    @Inject AcademicYearRepository years;
+
+    @Transactional
+    AcademicYearResponse run(CreateAcademicYearRequest request) {
+        AcademicYear year = years.insert(request as new AcademicYear { });
+        return year as AcademicYearResponse;
+    }
+}

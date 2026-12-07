@@ -1,0 +1,26 @@
+// O'quvchiga yozilgan hisob: oylik to'lov, ovqat, ekskursiya va hokazo
+@DbModel(notFound = InvoiceNotFound)
+data Invoice {
+    Long id;
+
+    Long studentId;
+    Long academicYearId;
+
+    String title;
+    Decimal amount;
+    Decimal paidAmount = 0;
+    Date dueOn;
+
+    InvoiceStatus status = InvoiceStatus.UNPAID;
+
+    @Version
+    Integer version = 1;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+
+    @Many(by = invoiceId)
+    List<Payment> payments;
+}

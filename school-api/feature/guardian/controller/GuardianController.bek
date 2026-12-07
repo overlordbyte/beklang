@@ -1,0 +1,22 @@
+import core.AdminOnly;
+import core.StaffOnly;
+
+@Controller("/guardians")
+unit GuardianController {
+
+    /// Vasiylar ro'yxati
+    @Get
+    @StaffOnly
+    list -> ListGuardians;
+
+    /// Yangi vasiy
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateGuardian;
+
+    /// Vasiyni o'zgartirish
+    @Patch("/{id}")
+    @AdminOnly
+    update -> UpdateGuardian;
+}

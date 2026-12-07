@@ -1,0 +1,9 @@
+@UseCase
+unit CreateSubject {
+    @Inject SubjectRepository subjects;
+
+    @Transactional
+    SubjectResponse run(CreateSubjectRequest request) {
+        return subjects.insert(request as new Subject { }) as SubjectResponse;
+    }
+}

@@ -1,0 +1,4 @@
+// `teacher` feature'ining error'lari
+
+error TeacherNotFound(Long id)        = 404 "O'qituvchi topilmadi: {id}";
+error UserAlreadyTeacher(Long userId) = 409 "Bu foydalanuvchi allaqachon o'qituvchi: {userId}";

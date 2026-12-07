@@ -1,0 +1,21 @@
+import core.AccessService;
+import core.AuthUser;
+import academic-year.AcademicYearRepository;
+import academic-year.Term;
+import classroom.ClassroomRepository;
+
+@UseCase
+unit GetClassroomRanking {
+    @Inject GradeRepository grades;
+    @Inject ClassroomRepository classrooms;
+    @Inject AcademicYearRepository years;
+    @Inject AccessService access;
+
+    List<StudentRankResponse> run(Long classroomId, @Optional Long termId, AuthUser me) {
+        classrooms.require(classroomId);
+        access.requireClassroomAccess(me, classroomId);
+
+        Term term = years.resolveTerm(termId);
+        return grades.ranking(classroomId, term.id) as List<StudentRankResponse>;
+    }
+}

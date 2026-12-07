@@ -1,0 +1,9 @@
+import core.UserRole;
+
+@ApiModel
+data TokenResponse {
+    String accessToken;
+    String tokenType = "Bearer";
+    DateTime expiresAt;
+    UserRole role;
+}

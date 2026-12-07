@@ -1,0 +1,8 @@
+@ApiModel
+data AttendanceMarkRequest {
+    Long studentId;
+    AttendanceStatus status;
+
+    @Optional @Trim @Length(max = 255)
+    String note;
+}

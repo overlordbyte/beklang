@@ -1,0 +1,35 @@
+@Repository
+unit AcademicYearRepository {
+    @Inject
+    @Expose(insert, get, getFull, listAll)
+    AcademicYearMapper years;
+
+    @Inject
+    @Expose(insert as insertTerm, get as getTerm)
+    TermMapper terms;
+
+    AcademicYear current() {
+        return years.findByIsCurrent(true) or throw NoCurrentAcademicYear;
+    }
+
+    /// id berilsa o'sha yil, berilmasa joriy yil
+    AcademicYear resolve(@Optional Long id) {
+        return if (id != null) years.get(id) else current();
+    }
+
+    void makeCurrent(Long id) {
+        years.clearCurrent();
+        if (years.markCurrent(id) == 0) {
+            throw AcademicYearNotFound(id);
+        }
+    }
+
+    Term currentTerm() {
+        return terms.findCurrent(time.today()) or throw NoCurrentTerm;
+    }
+
+    /// id berilsa o'sha chorak, berilmasa bugungi chorak
+    Term resolveTerm(@Optional Long termId) {
+        return if (termId != null) terms.get(termId) else currentTerm();
+    }
+}

@@ -1,0 +1,8 @@
+@UseCase
+unit ListTeachers {
+    @Inject TeacherRepository teachers;
+
+    Page<TeacherResponse> run(TeacherFilterRequest filter, PageRequest page) {
+        return teachers.search(filter, page) as Page<TeacherResponse>;
+    }
+}

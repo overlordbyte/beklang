@@ -1,0 +1,2 @@
+// Maktab xodimlari: administrator va o'qituvchi
+annotation StaffOnly = @Roles(ADMIN, TEACHER);

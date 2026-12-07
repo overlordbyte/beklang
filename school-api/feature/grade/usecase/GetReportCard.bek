@@ -1,0 +1,40 @@
+import core.AccessService;
+import core.AuthUser;
+import academic-year.AcademicYearRepository;
+import academic-year.Term;
+import academic-year.TermResponse;
+import attendance.AttendanceStatsService;
+import student.StudentRepository;
+import student.StudentRow;
+
+@UseCase
+unit GetReportCard {
+    @Inject GradeRepository grades;
+    @Inject StudentRepository students;
+    @Inject AcademicYearRepository years;
+    @Inject AttendanceStatsService attendanceStats;
+    @Inject AccessService access;
+
+    ReportCardResponse run(Long studentId, @Optional Long termId, AuthUser me) {
+        access.requireStudentAccess(me, studentId);
+
+        StudentRow student = students.row(studentId);
+        Term term = years.resolveTerm(termId);
+        List<SubjectAverage> averages = grades.averages(studentId, term.id);
+
+        @Optional Decimal overall = null;
+        if (averages.notEmpty()) {
+            overall = (averages.sum(a -> a.average) / averages.size()).round(2);
+        }
+
+        return ReportCardResponse {
+            studentId,
+            studentName    = "{student.lastName} {student.firstName}",
+            classroomName  = student.classroomName,
+            term           = term as TermResponse,
+            subjects       = averages as List<SubjectAverageResponse>,
+            overallAverage = overall,
+            attendance     = attendanceStats.summarize(studentId, term.startsOn, term.endsOn),
+        };
+    }
+}

@@ -1,0 +1,19 @@
+import grade.GradeRepository;
+import schedule.LessonRepository;
+
+@UseCase
+unit DeleteSubject {
+    @Inject SubjectRepository subjects;
+    @Inject LessonRepository lessons;
+    @Inject GradeRepository grades;
+
+    @Transactional
+    void run(Long id) {
+        subjects.require(id);
+
+        if (lessons.existsBySubjectId(id) || grades.existsBySubjectId(id)) {
+            throw SubjectInUse(id);
+        }
+        subjects.deleteById(id);
+    }
+}

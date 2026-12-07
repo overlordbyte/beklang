@@ -1,0 +1,10 @@
+@UseCase
+unit SetCurrentAcademicYear {
+    @Inject AcademicYearRepository years;
+
+    @Transactional
+    void run(Long id) {
+        years.makeCurrent(id);
+        log.info("joriy o'quv yili: {id}");
+    }
+}

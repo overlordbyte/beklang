@@ -1,0 +1,27 @@
+import core.AdminOnly;
+import core.StaffOnly;
+
+@Controller("/teachers")
+unit TeacherController {
+
+    /// O'qituvchilar ro'yxati
+    @Get
+    @StaffOnly
+    list -> ListTeachers;
+
+    /// Bitta o'qituvchi
+    @Get("/{id}")
+    @StaffOnly
+    get -> GetTeacher;
+
+    /// O'qituvchi profilini yaratish (TEACHER rolidagi foydalanuvchi uchun)
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateTeacher;
+
+    /// O'qituvchi profilini o'zgartirish
+    @Patch("/{id}")
+    @AdminOnly
+    update -> UpdateTeacher;
+}

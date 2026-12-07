@@ -1,0 +1,20 @@
+import classroom.Classroom;
+import classroom.ClassroomFull;
+import classroom.ClassroomRepository;
+
+// Sinfga o'quvchi qo'shish qoidasi: CreateStudent va TransferStudent ikkalasiga kerak
+@Service
+unit EnrollmentService {
+    @Inject ClassroomRepository classrooms;
+    @Inject StudentRepository students;
+
+    /// Sinf qatorini qulflaydi va bo'sh o'rin borligini tekshiradi
+    Classroom requireSeat(Long classroomId) {
+        Classroom classroom = classrooms.lock(classroomId);
+
+        if (students.activeCount(classroomId) >= classroom.capacity) {
+            throw ClassroomFull(classroomId, classroom.capacity);
+        }
+        return classroom;
+    }
+}

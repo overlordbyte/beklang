@@ -1,0 +1,28 @@
+import subject.SubjectRepository;
+import teacher.TeacherRepository;
+
+@UseCase
+unit UpdateLesson {
+    @Inject LessonRepository lessons;
+    @Inject SubjectRepository subjects;
+    @Inject TeacherRepository teachers;
+    @Inject ScheduleService schedule;
+
+    @Transactional
+    LessonResponse run(Long id, UpdateLessonRequest request) {
+        Lesson lesson = lessons.get(id);
+
+        if (request.subjectId != null) {
+            subjects.require(request.subjectId);
+        }
+        if (request.teacherId != null) {
+            teachers.require(request.teacherId);
+        }
+
+        Lesson changed = lesson with request;
+        schedule.requireFree(changed, id);
+        lessons.update(changed);
+
+        return lessons.row(id) as LessonResponse;
+    }
+}

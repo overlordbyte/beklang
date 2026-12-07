@@ -1,0 +1,14 @@
+@UseCase
+unit CancelInvoice {
+    @Inject InvoiceRepository invoices;
+
+    @Transactional
+    void run(Long id) {
+        Invoice invoice = invoices.lock(id);
+
+        if (invoice.paidAmount > 0) {
+            throw InvoiceHasPayments(id);
+        }
+        invoices.update(invoice with { status = CANCELLED });
+    }
+}

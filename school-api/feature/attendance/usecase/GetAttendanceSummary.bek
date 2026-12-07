@@ -1,0 +1,19 @@
+import core.AccessService;
+import core.AuthUser;
+import academic-year.AcademicYearRepository;
+import academic-year.Term;
+
+@UseCase
+unit GetAttendanceSummary {
+    @Inject AttendanceStatsService stats;
+    @Inject AcademicYearRepository years;
+    @Inject AccessService access;
+
+    // Davr berilmasa — bugungi chorak
+    AttendanceSummaryResponse run(Long studentId, @Optional Long termId, AuthUser me) {
+        access.requireStudentAccess(me, studentId);
+
+        Term term = years.resolveTerm(termId);
+        return stats.summarize(studentId, term.startsOn, term.endsOn);
+    }
+}

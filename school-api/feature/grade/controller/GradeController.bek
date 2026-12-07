@@ -1,0 +1,36 @@
+import core.StaffOnly;
+
+@Controller("/grades")
+unit GradeController {
+
+    /// Baho qo'yish
+    @Post
+    @Status(201)
+    @Roles(TEACHER)
+    create -> AddGrade;
+
+    /// Bahoni tuzatish
+    @Patch("/{id}")
+    @StaffOnly
+    update -> UpdateGrade;
+
+    /// Bahoni o'chirish
+    @Delete("/{id}")
+    @StaffOnly
+    delete -> DeleteGrade;
+
+    /// O'quvchining baholari
+    @Get("/students/{studentId}")
+    @Authenticated
+    ofStudent -> ListStudentGrades;
+
+    /// Chorak tabeli
+    @Get("/students/{studentId}/report-card")
+    @Authenticated
+    reportCard -> GetReportCard;
+
+    /// Sinf reytingi
+    @Get("/classrooms/{classroomId}/ranking")
+    @StaffOnly
+    ranking -> GetClassroomRanking;
+}

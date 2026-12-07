@@ -1,0 +1,5 @@
+[database.main]
+url = "postgres://localhost:5432/school_dev"
+
+[auth]
+tokenMinutes = 1440

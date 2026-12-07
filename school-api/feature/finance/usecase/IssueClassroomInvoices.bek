@@ -1,0 +1,39 @@
+import academic-year.AcademicYear;
+import academic-year.AcademicYearRepository;
+import classroom.Classroom;
+import classroom.ClassroomRepository;
+import student.StudentRepository;
+
+// Butun sinfga bir xil hisob: masalan, "Dekabr oyi uchun to'lov"
+@UseCase
+unit IssueClassroomInvoices {
+    @Inject InvoiceRepository invoices;
+    @Inject StudentRepository students;
+    @Inject ClassroomRepository classrooms;
+    @Inject AcademicYearRepository years;
+
+    @Transactional
+    IssuedInvoicesResponse run(IssueClassroomInvoicesRequest request) {
+        Classroom classroom = classrooms.get(request.classroomId);
+        AcademicYear year = years.current();
+
+        List<Long> studentIds = students.idsInClassroom(classroom.id);
+        if (studentIds.isEmpty()) {
+            throw NoStudentsInClassroom(classroom.id);
+        }
+
+        List<Invoice> created = invoices.insertAll(studentIds.map(id -> new Invoice {
+            studentId      = id,
+            academicYearId = year.id,
+            title          = request.title,
+            amount         = request.amount,
+            dueOn          = request.dueOn,
+        }));
+
+        log.info("{classroom.name} sinfiga {created.size()} ta hisob yozildi: {request.title}");
+        return IssuedInvoicesResponse {
+            created     = created.size(),
+            totalAmount = created.sum(i -> i.amount),
+        };
+    }
+}

@@ -1,0 +1,7 @@
+@ApiModel
+@Optional
+data GradeFilterRequest {
+    Long termId;
+    Long subjectId;
+    GradeType type;
+}

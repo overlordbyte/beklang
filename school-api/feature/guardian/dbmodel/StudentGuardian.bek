@@ -1,0 +1,11 @@
+// O'quvchi va vasiy bog'lanishi. Birlamchi kalit ikki ustundan iborat.
+@DbModel
+data StudentGuardian {
+    Long studentId;
+
+    Long guardianId;
+
+    GuardianRelation relation;
+
+    Boolean isPrimary = false;
+}

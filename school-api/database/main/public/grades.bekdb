@@ -1,0 +1,15 @@
+table grades {
+    id          bigserial        primary key;
+    student_id  bigint           not null references public.students (id);
+    subject_id  bigint           not null references public.subjects (id);
+    term_id     bigint           not null references public.terms (id);
+    teacher_id  bigint           not null references public.teachers (id);
+    value       integer          not null check (value between 1 and 5);
+    type        enum(GradeType)  not null;
+    graded_on   date             not null;
+    comment     text;
+    created_at  timestamptz      not null default now();
+    updated_at  timestamptz      not null default now();
+
+    index (student_id, term_id);
+}

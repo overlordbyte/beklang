@@ -1,0 +1,6 @@
+@Repository
+unit TeacherRepository {
+    @Inject
+    @Expose(insert, update, get, require, findByUserId, search)
+    TeacherMapper mapper;
+}

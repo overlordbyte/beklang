@@ -1,0 +1,4 @@
+@ApiModel
+data GuardianLinkResponse from GuardianRow {
+    omit createdAt, updatedAt;
+}

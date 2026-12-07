@@ -1,0 +1,32 @@
+@Mapper(Guardian)
+@Crud(only = [insert, update, get, require, findByUserId])
+unit GuardianMapper {
+
+    map public.guardians {
+        id        = id;
+        userId    = user_id;
+        fullName  = full_name;
+        phone     = phone;
+        email     = email;
+        address   = address;
+        createdAt = created_at;
+        updatedAt = updated_at;
+    }
+
+    @Sort(allow = [fullName, createdAt], default = "fullName")
+    Page<Guardian> search(GuardianFilterRequest f, PageRequest page) sql {
+        SELECT * FROM guardians
+        WHERE (full_name ILIKE %:f.search?% OR phone ILIKE %:f.search?%)
+    }
+
+    List<GuardianRow> ofStudent(Long studentId) sql {
+        SELECT g.*, sg.relation, sg.is_primary
+        FROM guardians g
+        JOIN student_guardians sg ON sg.guardian_id = g.id
+        WHERE sg.student_id = :studentId
+        ORDER BY sg.is_primary DESC, g.full_name
+    } map {
+        relation  = relation;
+        isPrimary = is_primary;
+    }
+}

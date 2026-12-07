@@ -1,0 +1,17 @@
+// Faqat "bu kim?" savoliga javob beradi. Kirish huquqini til o'zi tekshiradi.
+@Filter
+unit AuthFilter {
+    @Inject AuthConfig config;
+
+    Response handle(Request req, Next next) {
+        var header = req.header("Authorization");
+        if (header == null) {
+            return next.run(req);
+        }
+
+        String token = header.removePrefix("Bearer ");
+        AuthUser me = jwt.read(token, config.secret, AuthUser) or throw Unauthorized;
+
+        return next.run(req.withAuth(me));
+    }
+}

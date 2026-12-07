@@ -1,0 +1,13 @@
+table classrooms {
+    id                   bigserial    primary key;
+    academic_year_id     bigint       not null references public.academic_years (id);
+    name                 text         not null;
+    grade_level          integer      not null check (grade_level between 1 and 11);
+    homeroom_teacher_id  bigint       references public.teachers (id);
+    room                 text;
+    capacity             integer      not null default 30 check (capacity > 0);
+    created_at           timestamptz  not null default now();
+    updated_at           timestamptz  not null default now();
+
+    unique (academic_year_id, name) -> ClassroomExists;
+}

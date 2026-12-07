@@ -1,0 +1,12 @@
+table announcements {
+    id            bigserial       primary key;
+    title         text            not null;
+    body          text            not null;
+    audience      enum(Audience)  not null;
+    classroom_id  bigint          references public.classrooms (id);
+    author_id     bigint          not null references public.users (id);
+    expires_at    timestamptz;
+    created_at    timestamptz     not null default now();
+
+    check ((audience = 'CLASSROOM') = (classroom_id is not null));
+}

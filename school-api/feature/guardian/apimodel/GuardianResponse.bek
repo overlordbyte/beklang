@@ -1,0 +1,4 @@
+@ApiModel
+data GuardianResponse from Guardian {
+    omit updatedAt;
+}

@@ -1,0 +1,7 @@
+// `finance` feature'ining error'lari
+
+error InvoiceHasPayments(Long invoiceId)                      = 409 "To'lov qilingan hisobni bekor qilib bo'lmaydi: {invoiceId}";
+error InvoiceNotFound(Long id)                                = 404 "Hisob topilmadi: {id}";
+error InvoiceNotPayable(Long invoiceId, InvoiceStatus status) = 409 "Bu hisobga to'lov qabul qilinmaydi ({status})";
+error NoStudentsInClassroom(Long classroomId)                 = 409 "Sinfda faol o'quvchi yo'q: {classroomId}";
+error Overpayment(Long invoiceId, Decimal remaining)          = 422 "To'lov qoldiqdan oshib ketdi. Qoldiq: {remaining}";

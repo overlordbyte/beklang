@@ -1,0 +1,19 @@
+import core.AuthFilter;
+import core.CorsFilter;
+import core.RequestIdFilter;
+
+// Main.bek — kirish nuqtasi
+@App
+@Filters(RequestIdFilter, CorsFilter, AuthFilter)
+unit Main {
+
+    @OnStart
+    void start() {
+        log.info("school-api ishga tushdi");
+    }
+
+    @OnStop
+    void stop() {
+        log.info("school-api to'xtadi");
+    }
+}

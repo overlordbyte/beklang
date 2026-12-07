@@ -1,0 +1,17 @@
+import core.AuthUser;
+import core.UserRole;
+
+@UseCase
+unit DeleteAnnouncement {
+    @Inject AnnouncementRepository announcements;
+
+    @Transactional
+    void run(Long id, AuthUser me) {
+        Announcement announcement = announcements.get(id);
+
+        if (me.role != UserRole.ADMIN && announcement.authorId != me.id) {
+            throw Forbidden;
+        }
+        announcements.deleteById(id);
+    }
+}

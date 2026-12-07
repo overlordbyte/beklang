@@ -1,0 +1,32 @@
+@Mapper(Announcement)
+@Crud(only = [insert, get, deleteById])
+unit AnnouncementMapper {
+
+    map public.announcements {
+        id          = id;
+        title       = title;
+        body        = body;
+        audience    = audience;
+        classroomId = classroom_id;
+        authorId    = author_id;
+        expiresAt   = expires_at;
+        createdAt   = created_at;
+    }
+
+    // Bo'sh ro'yxat bilan IN (...) sharti false bo'ladi, shuning uchun sinfsiz foydalanuvchiga sinf e'lonlari chiqmaydi
+    @Sort(allow = [createdAt], default = "-createdAt")
+    Page<AnnouncementRow> feed(List<Audience> audiences, List<Long> classroomIds, PageRequest page) sql {
+        SELECT a.*,
+               u.full_name AS author_name,
+               c.name      AS classroom_name
+        FROM announcements a
+        JOIN users u           ON u.id = a.author_id
+        LEFT JOIN classrooms c ON c.id = a.classroom_id
+        WHERE (a.expires_at IS NULL OR a.expires_at > now())
+          AND (a.audience IN (:audiences)
+               OR (a.audience = 'CLASSROOM' AND a.classroom_id IN (:classroomIds)))
+    } map {
+        authorName    = author_name;
+        classroomName = classroom_name;
+    }
+}

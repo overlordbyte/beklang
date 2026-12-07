@@ -1,0 +1,7 @@
+@DbModel
+data AnnouncementRow from Announcement {
+    String authorName;
+
+    @Optional
+    String classroomName;
+}

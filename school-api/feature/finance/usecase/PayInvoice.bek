@@ -1,0 +1,34 @@
+import core.AuthUser;
+
+@UseCase
+unit PayInvoice {
+    @Inject InvoiceRepository invoices;
+
+    @Transactional
+    InvoiceDetailResponse run(Long invoiceId, PayInvoiceRequest request, AuthUser me) {
+        Invoice invoice = invoices.lock(invoiceId);
+
+        if (invoice.status == PAID || invoice.status == CANCELLED) {
+            throw InvoiceNotPayable(invoiceId, invoice.status);
+        }
+
+        Decimal remaining = invoice.amount - invoice.paidAmount;
+        if (request.amount > remaining) {
+            throw Overpayment(invoiceId, remaining);
+        }
+
+        invoices.insertPayment(request as new Payment { invoiceId, receivedBy = me.id });
+
+        Decimal paid = invoice.paidAmount + request.amount;
+        InvoiceStatus status = match {
+            paid == invoice.amount       -> PAID;
+            invoice.dueOn < time.today() -> OVERDUE;
+            else                         -> PARTIAL;
+        };
+
+        invoices.update(invoice with { paidAmount = paid, status });
+        log.info("hisob {invoiceId}: {request.amount} qabul qilindi ({request.method}), holat {status}");
+
+        return invoices.get(invoiceId) as InvoiceDetailResponse;
+    }
+}

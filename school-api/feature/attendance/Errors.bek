@@ -1,0 +1,5 @@
+// `attendance` feature'ining error'lari
+
+error AttendanceAlreadyMarked(Long lessonId, Long studentId, Date lessonDate) = 409 "Bu o'quvchining davomati shu dars uchun allaqachon belgilangan";
+error AttendanceDateInFuture(Date lessonDate)                                 = 422 "Kelajakdagi kun uchun davomat belgilab bo'lmaydi: {lessonDate}";
+error LessonNotOnDate(Weekday weekday, Date lessonDate)                       = 422 "Bu dars {weekday} kuni o'tadi, {lessonDate} esa boshqa kun";

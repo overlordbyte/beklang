@@ -1,0 +1,8 @@
+@UseCase
+unit GetAcademicYear {
+    @Inject AcademicYearRepository years;
+
+    AcademicYearDetailResponse run(Long id) {
+        return years.getFull(id) as AcademicYearDetailResponse;
+    }
+}

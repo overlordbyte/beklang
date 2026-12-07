@@ -1,0 +1,7 @@
+@Config("auth")
+data AuthConfig {
+    @Secret
+    String secret;
+
+    Integer tokenMinutes = 480;
+}

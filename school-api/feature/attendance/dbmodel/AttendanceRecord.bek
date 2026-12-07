@@ -1,0 +1,11 @@
+@DbModel
+data AttendanceRecord {
+    Long id;
+    Date lessonDate;
+    Time startsAt;
+    String subjectName;
+    AttendanceStatus status;
+
+    @Optional
+    String note;
+}

@@ -1,0 +1,8 @@
+@UseCase
+unit GetTeacher {
+    @Inject TeacherRepository teachers;
+
+    TeacherResponse run(Long id) {
+        return teachers.get(id) as TeacherResponse;
+    }
+}

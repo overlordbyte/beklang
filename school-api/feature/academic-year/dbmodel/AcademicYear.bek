@@ -1,0 +1,17 @@
+// O'quv yili: "2026-2027". Bir vaqtda faqat bittasi joriy bo'ladi.
+@DbModel(notFound = AcademicYearNotFound)
+data AcademicYear {
+    Long id;
+
+    String name;
+
+    Date startsOn;
+    Date endsOn;
+
+    Boolean isCurrent = false;
+
+    DateTime createdAt;
+
+    @Many(by = academicYearId)
+    List<Term> terms;
+}

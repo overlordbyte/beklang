@@ -1,0 +1,24 @@
+// Jadvalga dars qo'shish va o'zgartirishdagi umumiy qoida: ustma-ust tushish yo'q
+@Service
+unit ScheduleService {
+    @Inject LessonRepository lessons;
+
+    /// O'qituvchi, sinf va xona shu vaqtda bo'sh bo'lishi shart
+    void requireFree(Lesson planned, @Optional Long excludeId) {
+        var clash = lessons.findConflict(
+            planned.termId, planned.weekday, planned.startsAt, planned.endsAt,
+            planned.teacherId, planned.classroomId, planned.room, excludeId
+        );
+        if (clash == null) {
+            return;
+        }
+
+        ConflictKind kind = ConflictKind.ROOM;
+        if (clash.teacherId == planned.teacherId) {
+            kind = ConflictKind.TEACHER;
+        } else if (clash.classroomId == planned.classroomId) {
+            kind = ConflictKind.CLASSROOM;
+        }
+        throw ScheduleConflict(kind, clash.id);
+    }
+}

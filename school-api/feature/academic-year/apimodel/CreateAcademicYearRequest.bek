@@ -1,0 +1,10 @@
+@ApiModel
+data CreateAcademicYearRequest {
+    @Trim @Pattern("^\\d{4}-\\d{4}$")
+    String name;
+
+    Date startsOn;
+    Date endsOn;
+
+    rule endsAfterStart: endsOn > startsOn;
+}

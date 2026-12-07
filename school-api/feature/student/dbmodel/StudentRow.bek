@@ -1,0 +1,6 @@
+// So'rov modeli: o'quvchi + sinf nomi (sinfsiz o'quvchi ham bo'lishi mumkin, shuning uchun LEFT JOIN)
+@DbModel
+data StudentRow from Student {
+    @Optional
+    String classroomName;
+}

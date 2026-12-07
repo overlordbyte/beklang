@@ -1,0 +1,23 @@
+import teacher.TeacherRepository;
+
+@UseCase
+unit UpdateClassroom {
+    @Inject ClassroomRepository classrooms;
+    @Inject TeacherRepository teachers;
+
+    @Transactional
+    ClassroomResponse run(Long id, UpdateClassroomRequest request) {
+        Classroom classroom = classrooms.lock(id);
+        ClassroomSummary current = classrooms.summary(id);
+
+        if (request.homeroomTeacherId != null) {
+            teachers.require(request.homeroomTeacherId);
+        }
+        if (request.capacity != null && request.capacity < current.studentCount) {
+            throw CapacityBelowEnrollment(request.capacity, current.studentCount);
+        }
+
+        classrooms.update(classroom with request);
+        return classrooms.summary(id) as ClassroomResponse;
+    }
+}

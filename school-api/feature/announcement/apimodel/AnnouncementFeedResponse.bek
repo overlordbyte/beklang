@@ -1,0 +1,4 @@
+@ApiModel
+data AnnouncementFeedResponse from AnnouncementRow {
+    omit authorId;
+}

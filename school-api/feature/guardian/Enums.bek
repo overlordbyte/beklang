@@ -1,0 +1,1 @@
+enum GuardianRelation { MOTHER, FATHER, GRANDPARENT, SIBLING, OTHER }

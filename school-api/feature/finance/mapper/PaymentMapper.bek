@@ -1,0 +1,14 @@
+@Mapper(Payment)
+@Crud(only = [insert])
+unit PaymentMapper {
+
+    map public.payments {
+        id         = id;
+        invoiceId  = invoice_id;
+        amount     = amount;
+        method     = method;
+        reference  = reference;
+        receivedBy = received_by;
+        paidAt     = paid_at;
+    }
+}

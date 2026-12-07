@@ -1,0 +1,7 @@
+// `guardian` feature'ining error'lari
+
+error GuardianAlreadyLinked(Long studentId, Long guardianId) = 409 "Vasiy {guardianId} o'quvchi {studentId} bilan allaqachon bog'langan";
+error GuardianLinkNotFound(Long studentId, Long guardianId)  = 404 "Vasiy {guardianId} o'quvchi {studentId} bilan bog'lanmagan";
+error GuardianNotFound(Long id)                              = 404 "Vasiy topilmadi: {id}";
+error GuardianPhoneTaken(String phone)                       = 409 "Bu telefon raqami boshqa vasiyda: {phone}";
+error UserAlreadyGuardian(Long userId)                       = 409 "Bu foydalanuvchi boshqa vasiyga bog'langan: {userId}";

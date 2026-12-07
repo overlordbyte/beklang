@@ -1,0 +1,19 @@
+@Mapper(StudentGuardian)
+@Crud(only = [insert])
+unit StudentGuardianMapper {
+
+    map public.student_guardians {
+        studentId  = student_id;
+        guardianId = guardian_id;
+        relation   = relation;
+        isPrimary  = is_primary;
+    }
+
+    Boolean existsByGuardianIdAndStudentId(Long guardianId, Long studentId);
+
+    Integer clearPrimary(Long studentId) sql {
+        UPDATE student_guardians SET is_primary = false WHERE student_id = :studentId
+    }
+
+    Integer deleteByStudentIdAndGuardianId(Long studentId, Long guardianId);
+}

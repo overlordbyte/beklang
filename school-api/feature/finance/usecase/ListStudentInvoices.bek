@@ -1,0 +1,13 @@
+import core.AccessService;
+import core.AuthUser;
+
+@UseCase
+unit ListStudentInvoices {
+    @Inject InvoiceRepository invoices;
+    @Inject AccessService access;
+
+    Page<InvoiceResponse> run(Long studentId, PageRequest page, AuthUser me) {
+        access.requireStudentAccess(me, studentId);
+        return invoices.search(InvoiceFilterRequest { studentId }, page) as Page<InvoiceResponse>;
+    }
+}

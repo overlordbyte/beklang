@@ -1,0 +1,9 @@
+[server]
+port = 80
+
+[database.main]
+url  = "${DB_URL}"
+pool = 30
+
+[cors]
+origins = ["https://school.uz", "https://admin.school.uz"]

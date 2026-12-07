@@ -1,0 +1,8 @@
+@UseCase
+unit ListGuardians {
+    @Inject GuardianRepository guardians;
+
+    Page<GuardianResponse> run(GuardianFilterRequest filter, PageRequest page) {
+        return guardians.search(filter, page) as Page<GuardianResponse>;
+    }
+}

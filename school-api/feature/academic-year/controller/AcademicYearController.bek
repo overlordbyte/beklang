@@ -1,0 +1,37 @@
+import core.AdminOnly;
+
+@Controller("/academic-years")
+unit AcademicYearController {
+
+    /// O'quv yillari
+    @Get
+    @Authenticated
+    list -> ListAcademicYears;
+
+    /// Bugungi chorak
+    @Get("/current-term")
+    @Authenticated
+    currentTerm -> GetCurrentTerm;
+
+    /// O'quv yili va uning choraklari
+    @Get("/{id}")
+    @Authenticated
+    get -> GetAcademicYear;
+
+    /// Yangi o'quv yili
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateAcademicYear;
+
+    /// O'quv yilini joriy qilish
+    @Put("/{id}/current")
+    @AdminOnly
+    makeCurrent -> SetCurrentAcademicYear;
+
+    /// O'quv yiliga chorak qo'shish
+    @Post("/{yearId}/terms")
+    @Status(201)
+    @AdminOnly
+    createTerm -> AddTerm;
+}

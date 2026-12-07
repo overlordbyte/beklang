@@ -1,0 +1,37 @@
+@Mapper(User)
+@Crud(except = [deleteById, insertAll, findAll])
+unit UserMapper {
+
+    map public.users {
+        id          = id;
+        fullName    = full_name;
+        email       = email;
+        password    = password;
+        phone       = phone;
+        role        = role;
+        status      = status;
+        lastLoginAt = last_login_at;
+        createdAt   = created_at;
+        updatedAt   = updated_at;
+    }
+
+    @Sort(allow = [fullName, email, createdAt], default = "-createdAt")
+    Page<User> search(UserFilterRequest f, PageRequest page) sql {
+        SELECT * FROM users
+        WHERE (full_name ILIKE %:f.search?% OR email ILIKE %:f.search?%)
+          AND role   = :f.role?
+          AND status = :f.status?
+    }
+
+    Integer setStatus(Long id, UserStatus status) sql {
+        UPDATE users SET status = :status, updated_at = now() WHERE id = :id
+    }
+
+    Integer touchLogin(Long id) sql {
+        UPDATE users SET last_login_at = now(), updated_at = now() WHERE id = :id
+    }
+
+    Integer setPassword(Long id, String password) sql {
+        UPDATE users SET password = :password, updated_at = now() WHERE id = :id
+    }
+}

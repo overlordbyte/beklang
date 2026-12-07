@@ -1,0 +1,9 @@
+@ApiModel
+@Optional
+data AttendancePeriodRequest {
+    Date dateFrom;
+    Date dateTo;
+    AttendanceStatus status;
+
+    rule validRange: dateFrom == null || dateTo == null || dateTo >= dateFrom;
+}

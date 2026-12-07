@@ -1,0 +1,81 @@
+@Mapper(Attendance)
+unit AttendanceMapper {
+
+    map public.attendance {
+        id         = id;
+        lessonId   = lesson_id;
+        studentId  = student_id;
+        lessonDate = lesson_date;
+        status     = status;
+        note       = note;
+        markedBy   = marked_by;
+        createdAt  = created_at;
+        updatedAt  = updated_at;
+    }
+
+    // Qayta belgilash xatoga olib kelmaydi: o'qituvchi davomatni tuzatishi mumkin
+    void upsert(new Attendance a) sql {
+        INSERT INTO attendance (lesson_id, student_id, lesson_date, status, note, marked_by)
+        VALUES (:a.lessonId, :a.studentId, :a.lessonDate, :a.status, :a.note, :a.markedBy)
+        ON CONFLICT (lesson_id, student_id, lesson_date)
+        DO UPDATE SET status     = EXCLUDED.status,
+                      note       = EXCLUDED.note,
+                      marked_by  = EXCLUDED.marked_by,
+                      updated_at = now()
+    }
+
+    List<AttendanceSheetRow> sheet(Long lessonId, Long classroomId, Date lessonDate) sql {
+        SELECT s.id                               AS student_id,
+               s.last_name || ' ' || s.first_name AS student_name,
+               a.status,
+               a.note
+        FROM students s
+        LEFT JOIN attendance a
+               ON a.student_id  = s.id
+              AND a.lesson_id   = :lessonId
+              AND a.lesson_date = :lessonDate
+        WHERE s.classroom_id = :classroomId
+          AND s.status = 'ACTIVE'
+        ORDER BY s.last_name, s.first_name
+    } map {
+        studentId   = student_id;
+        studentName = student_name;
+        status      = status;
+        note        = note;
+    }
+
+    @Sort(allow = [lessonDate], default = "-lessonDate")
+    Page<AttendanceRecord> records(Long studentId, AttendancePeriodRequest f, PageRequest page) sql {
+        SELECT a.id, a.lesson_date, l.starts_at, s.name AS subject_name, a.status, a.note
+        FROM attendance a
+        JOIN lessons l  ON l.id = a.lesson_id
+        JOIN subjects s ON s.id = l.subject_id
+        WHERE a.student_id   = :studentId
+          AND a.lesson_date >= :f.dateFrom?
+          AND a.lesson_date <= :f.dateTo?
+          AND a.status       = :f.status?
+        ORDER BY l.starts_at
+    } map {
+        id          = id;
+        lessonDate  = lesson_date;
+        startsAt    = starts_at;
+        subjectName = subject_name;
+        status      = status;
+        note        = note;
+    }
+
+    AttendanceSummary summary(Long studentId, Date fromDate, Date toDate) sql {
+        SELECT count(*) FILTER (WHERE status = 'PRESENT')::int AS present,
+               count(*) FILTER (WHERE status = 'ABSENT')::int  AS absent,
+               count(*) FILTER (WHERE status = 'LATE')::int    AS late,
+               count(*) FILTER (WHERE status = 'EXCUSED')::int AS excused
+        FROM attendance
+        WHERE student_id = :studentId
+          AND lesson_date BETWEEN :fromDate AND :toDate
+    } map {
+        present = present;
+        absent  = absent;
+        late    = late;
+        excused = excused;
+    }
+}

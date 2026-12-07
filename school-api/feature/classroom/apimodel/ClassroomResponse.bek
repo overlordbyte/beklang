@@ -1,0 +1,4 @@
+@ApiModel
+data ClassroomResponse from ClassroomSummary {
+    omit updatedAt;
+}

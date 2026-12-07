@@ -1,0 +1,21 @@
+// Bitta o'quvchining bitta darsdagi davomati. Bir dars, bir kun, bir o'quvchi — bitta yozuv.
+@DbModel
+data Attendance {
+    Long id;
+
+    Long lessonId;
+    Long studentId;
+    Date lessonDate;
+
+    AttendanceStatus status;
+
+    @Optional
+    String note;
+
+    Long markedBy;            // users.id
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+}

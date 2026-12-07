@@ -1,0 +1,17 @@
+import core.AuthUser;
+
+@UseCase
+unit SetUserStatus {
+    @Inject UserRepository users;
+
+    @Transactional
+    void run(Long id, SetUserStatusRequest request, AuthUser me) {
+        if (id == me.id && request.status == UserStatus.BLOCKED) {
+            throw CannotBlockSelf;
+        }
+        if (users.setStatus(id, request.status) == 0) {
+            throw UserNotFound(id);
+        }
+        log.info("foydalanuvchi {id} holati: {request.status}");
+    }
+}

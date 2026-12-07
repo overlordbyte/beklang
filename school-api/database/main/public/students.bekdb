@@ -1,0 +1,18 @@
+table students {
+    id              bigserial            primary key;
+    user_id         bigint               unique -> UserAlreadyStudent references public.users (id);
+    student_number  text                 not null unique -> StudentNumberTaken;
+    first_name      text                 not null;
+    last_name       text                 not null;
+    middle_name     text;
+    birth_date      date                 not null;
+    gender          enum(Gender)         not null;
+    classroom_id    bigint               references public.classrooms (id);
+    status          enum(StudentStatus)  not null default 'ACTIVE';
+    enrolled_on     date                 not null;
+    address         text;
+    created_at      timestamptz          not null default now();
+    updated_at      timestamptz          not null default now();
+
+    index (classroom_id) where status = 'ACTIVE';
+}

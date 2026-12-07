@@ -1,0 +1,3 @@
+enum InvoiceStatus { UNPAID, PARTIAL, PAID, OVERDUE, CANCELLED }
+
+enum PaymentMethod { CASH, CARD, TRANSFER }

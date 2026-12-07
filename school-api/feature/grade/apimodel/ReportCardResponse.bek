@@ -1,0 +1,20 @@
+import academic-year.TermResponse;
+import attendance.AttendanceSummaryResponse;
+
+// Chorak tabeli: fanlar bo'yicha o'rtacha baho va davomat
+@ApiModel
+data ReportCardResponse {
+    Long studentId;
+    String studentName;
+
+    @Optional
+    String classroomName;
+
+    TermResponse term;
+    List<SubjectAverageResponse> subjects;
+
+    @Optional
+    Decimal overallAverage;     // hali baho bo'lmasa bo'sh
+
+    AttendanceSummaryResponse attendance;
+}

@@ -1,0 +1,86 @@
+@Mapper(Lesson)
+@Crud(only = [insert, update, get, deleteById])
+unit LessonMapper {
+
+    map public.lessons {
+        id          = id;
+        termId      = term_id;
+        classroomId = classroom_id;
+        subjectId   = subject_id;
+        teacherId   = teacher_id;
+        weekday     = weekday;
+        startsAt    = starts_at;
+        endsAt      = ends_at;
+        room        = room;
+        createdAt   = created_at;
+    }
+
+    LessonRow row(Long id) sql {
+        SELECT l.*,
+               s.name      AS subject_name,
+               u.full_name AS teacher_name,
+               c.name      AS classroom_name
+        FROM lessons l
+        JOIN subjects s   ON s.id = l.subject_id
+        JOIN teachers t   ON t.id = l.teacher_id
+        JOIN users u      ON u.id = t.user_id
+        JOIN classrooms c ON c.id = l.classroom_id
+        WHERE l.id = :id
+    } map {
+        subjectName   = subject_name;
+        teacherName   = teacher_name;
+        classroomName = classroom_name;
+    }
+
+    List<LessonRow> list(ScheduleFilterRequest f) sql {
+        SELECT l.*,
+               s.name      AS subject_name,
+               u.full_name AS teacher_name,
+               c.name      AS classroom_name
+        FROM lessons l
+        JOIN subjects s   ON s.id = l.subject_id
+        JOIN teachers t   ON t.id = l.teacher_id
+        JOIN users u      ON u.id = t.user_id
+        JOIN classrooms c ON c.id = l.classroom_id
+        WHERE l.term_id      = :f.termId?
+          AND l.classroom_id = :f.classroomId?
+          AND l.teacher_id   = :f.teacherId?
+          AND l.weekday      = :f.weekday?
+        ORDER BY array_position(
+                     ARRAY['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'],
+                     l.weekday),
+                 l.starts_at
+    } map {
+        subjectName   = subject_name;
+        teacherName   = teacher_name;
+        classroomName = classroom_name;
+    }
+
+    // Shu chorakda, shu kuni, vaqti kesishadigan va o'qituvchi, sinf yoki xona bir xil bo'lgan dars
+    @Optional
+    Lesson findConflict(Long termId, Weekday weekday, Time startsAt, Time endsAt,
+                        Long teacherId, Long classroomId,
+                        @Optional String room, @Optional Long excludeId) sql {
+        SELECT * FROM lessons
+        WHERE term_id   = :termId
+          AND weekday   = :weekday
+          AND starts_at < :endsAt
+          AND ends_at   > :startsAt
+          AND id       <> :excludeId?
+          AND (teacher_id = :teacherId OR classroom_id = :classroomId OR room = :room?)
+        LIMIT 1
+    }
+
+    Boolean existsByTeacherIdAndClassroomId(Long teacherId, Long classroomId);
+
+    Boolean existsByTeacherIdAndSubjectIdAndClassroomIdAndTermId(Long teacherId, Long subjectId,
+                                                                Long classroomId, Long termId);
+
+    List<Long> classroomIdsOfTeacher(Long teacherId) sql {
+        SELECT DISTINCT classroom_id FROM lessons WHERE teacher_id = :teacherId
+    }
+
+    Boolean existsBySubjectId(Long subjectId);
+
+    Boolean existsByClassroomId(Long classroomId);
+}

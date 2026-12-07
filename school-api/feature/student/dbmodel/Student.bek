@@ -1,0 +1,36 @@
+import core.Gender;
+
+@DbModel(notFound = StudentNotFound)
+data Student {
+    Long id;
+
+    // O'quvchi tizimga kira olishi uchun STUDENT rolidagi User; kichik sinflarda bo'lmasligi mumkin
+    @Optional
+    Long userId;
+
+    String studentNumber;
+
+    String firstName;
+    String lastName;
+
+    @Optional
+    String middleName;
+
+    Date birthDate;
+    Gender gender;
+
+    @Optional
+    Long classroomId;
+
+    StudentStatus status = StudentStatus.ACTIVE;
+
+    Date enrolledOn;
+
+    @Optional
+    String address;
+
+    DateTime createdAt;
+
+    @UpdatedAt
+    DateTime updatedAt;
+}

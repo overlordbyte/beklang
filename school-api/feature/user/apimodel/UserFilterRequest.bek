@@ -1,0 +1,11 @@
+import core.UserRole;
+
+@ApiModel
+@Optional
+data UserFilterRequest {
+    @Trim @Length(min = 2)
+    String search;
+
+    UserRole role;
+    UserStatus status;
+}

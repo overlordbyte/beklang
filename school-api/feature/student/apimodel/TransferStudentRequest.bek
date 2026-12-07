@@ -1,0 +1,4 @@
+@ApiModel
+data TransferStudentRequest {
+    Long classroomId;
+}

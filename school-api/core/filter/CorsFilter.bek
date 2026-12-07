@@ -1,0 +1,9 @@
+@Filter
+@Cors(
+    origins     = "${cors.origins}",
+    methods     = [GET, POST, PUT, PATCH, DELETE],
+    headers     = ["Authorization", "Content-Type", "X-Request-Id"],
+    credentials = true,
+    maxAge      = 3600
+)
+unit CorsFilter { }

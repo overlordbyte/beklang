@@ -1,0 +1,7 @@
+table subjects {
+    id           bigserial    primary key;
+    code         text         not null unique -> SubjectCodeTaken;
+    name         text         not null;
+    description  text;
+    created_at   timestamptz  not null default now();
+}

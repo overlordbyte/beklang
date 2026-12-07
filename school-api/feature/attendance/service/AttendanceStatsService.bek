@@ -1,0 +1,16 @@
+// Davomat foizini hisoblash: o'quvchi sahifasida ham, tabelda ham kerak
+@Service
+unit AttendanceStatsService {
+    @Inject AttendanceRepository attendance;
+
+    AttendanceSummaryResponse summarize(Long studentId, Date fromDate, Date toDate) {
+        AttendanceSummary s = attendance.summary(studentId, fromDate, toDate);
+        Integer total = s.present + s.absent + s.late + s.excused;
+
+        Double rate = 100.0;
+        if (total > 0) {
+            rate = ((s.present + s.late) * 100.0 / total).round(1);
+        }
+        return s as AttendanceSummaryResponse { total, rate };
+    }
+}

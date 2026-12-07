@@ -1,0 +1,19 @@
+// Pul bilan bog'liq yo'llarda kim nima qilganini logga yozadi. @Use(AuditFilter) bilan ulanadi.
+@Filter
+unit AuditFilter {
+
+    Response handle(Request req, Next next) {
+        DateTime started = time.now();
+        Response res = next.run(req);
+
+        if (req.method() != "GET") {
+            var me = req.auth();
+            String who = "anonim";
+            if (me != null) {
+                who = "{me.role}#{me.id}";
+            }
+            log.info("audit: {who} {req.method()} {req.path()} -> {res.status()} ({time.since(started)})");
+        }
+        return res;
+    }
+}

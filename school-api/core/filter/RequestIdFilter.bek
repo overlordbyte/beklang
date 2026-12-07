@@ -1,0 +1,9 @@
+@Filter
+unit RequestIdFilter {
+
+    Response handle(Request req, Next next) {
+        String id = req.header("X-Request-Id") or uuid.new().toString();
+        Response res = next.run(req.withTraceId(id));
+        return res.withHeader("X-Request-Id", id);
+    }
+}

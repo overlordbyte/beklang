@@ -1,0 +1,6 @@
+@ApiModel
+data LinkGuardianRequest {
+    Long guardianId;
+    GuardianRelation relation;
+    Boolean isPrimary = false;
+}

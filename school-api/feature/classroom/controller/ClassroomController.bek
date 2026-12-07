@@ -1,0 +1,32 @@
+import core.AdminOnly;
+import core.StaffOnly;
+
+@Controller("/classrooms")
+unit ClassroomController {
+
+    /// Sinflar ro'yxati
+    @Get
+    @StaffOnly
+    list -> ListClassrooms;
+
+    /// Bitta sinf
+    @Get("/{id}")
+    @StaffOnly
+    get -> GetClassroom;
+
+    /// Yangi sinf
+    @Post
+    @Status(201)
+    @AdminOnly
+    create -> CreateClassroom;
+
+    /// Sinfni o'zgartirish
+    @Patch("/{id}")
+    @AdminOnly
+    update -> UpdateClassroom;
+
+    /// Bo'sh sinfni o'chirish
+    @Delete("/{id}")
+    @AdminOnly
+    delete -> DeleteClassroom;
+}

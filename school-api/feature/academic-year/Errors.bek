@@ -1,0 +1,9 @@
+// `academic-year` feature'ining error'lari
+
+error AcademicYearExists(String name)                     = 409 "Bu o'quv yili allaqachon bor: {name}";
+error AcademicYearNotFound(Long id)                       = 404 "O'quv yili topilmadi: {id}";
+error NoCurrentAcademicYear                               = 409 "Joriy o'quv yili belgilanmagan";
+error NoCurrentTerm                                       = 409 "Bugungi sana hech qaysi chorakka tushmaydi";
+error TermExists(Long academicYearId, Integer number)     = 409 "Bu o'quv yilida {number}-chorak allaqachon bor";
+error TermNotFound(Long id)                               = 404 "Chorak topilmadi: {id}";
+error TermOutsideYear(Date yearStartsOn, Date yearEndsOn) = 422 "Chorak sanalari o'quv yili ichida bo'lishi kerak: {yearStartsOn} — {yearEndsOn}";

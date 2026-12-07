@@ -1,0 +1,6 @@
+@Repository
+unit GradeRepository {
+    @Inject
+    @Expose(insert, update, deleteById, get, search, averages, ranking, existsBySubjectId)
+    GradeMapper mapper;
+}

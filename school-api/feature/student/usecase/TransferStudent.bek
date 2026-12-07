@@ -1,0 +1,22 @@
+@UseCase
+unit TransferStudent {
+    @Inject StudentRepository students;
+    @Inject EnrollmentService enrollment;
+
+    @Transactional
+    StudentResponse run(Long id, TransferStudentRequest request) {
+        Student student = students.get(id);
+
+        if (student.status != ACTIVE) {
+            throw StudentNotActive(id, student.status);
+        }
+
+        if (student.classroomId != request.classroomId) {
+            enrollment.requireSeat(request.classroomId);
+            students.moveToClassroom(id, request.classroomId);
+            log.info("o'quvchi {id} {request.classroomId}-sinfga o'tkazildi");
+        }
+
+        return students.row(id) as StudentResponse;
+    }
+}

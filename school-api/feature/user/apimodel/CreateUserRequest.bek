@@ -1,0 +1,19 @@
+import core.PersonName;
+import core.UserRole;
+
+@ApiModel
+data CreateUserRequest {
+    @PersonName
+    String fullName;
+
+    @Trim @Lower @Email
+    String email;
+
+    @Secret @Length(min = 8, max = 72)
+    String password;
+
+    @Optional @Phone
+    String phone;
+
+    UserRole role;
+}

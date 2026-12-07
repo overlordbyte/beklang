@@ -1,0 +1,20 @@
+@Controller("/auth")
+unit AuthController {
+
+    /// Tizimga kirish
+    @Post("/login")
+    @Public
+    @RateLimit(5, per = 1m)
+    login -> LoginUser;
+
+    /// Joriy foydalanuvchi haqida
+    @Get("/me")
+    @Authenticated
+    current -> GetMe;
+
+    /// Parolni almashtirish
+    @Put("/password")
+    @Authenticated
+    @RateLimit(5, per = 1m)
+    password -> ChangePassword;
+}

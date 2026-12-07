@@ -1,0 +1,8 @@
+import user.UserResponse;
+
+@ApiModel
+data TeacherResponse from Teacher {
+    omit updatedAt;
+
+    UserResponse account;
+}

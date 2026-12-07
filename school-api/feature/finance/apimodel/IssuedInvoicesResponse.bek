@@ -1,0 +1,5 @@
+@ApiModel
+data IssuedInvoicesResponse {
+    Integer created;
+    Decimal totalAmount;
+}

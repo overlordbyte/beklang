@@ -1,0 +1,7 @@
+@DbModel
+data AttendanceSummary {
+    Integer present;
+    Integer absent;
+    Integer late;
+    Integer excused;
+}

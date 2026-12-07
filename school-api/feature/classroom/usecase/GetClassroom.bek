@@ -1,0 +1,8 @@
+@UseCase
+unit GetClassroom {
+    @Inject ClassroomRepository classrooms;
+
+    ClassroomResponse run(Long id) {
+        return classrooms.summary(id) as ClassroomResponse;
+    }
+}

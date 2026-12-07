@@ -1,0 +1,4 @@
+@ApiModel
+data FinanceSummaryResponse from FinanceSummary {
+    String academicYearName;
+}
